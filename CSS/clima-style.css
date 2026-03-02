@@ -1,0 +1,1213 @@
+/* ===========================================
+   CLIMA.CSS - Página informativa de Cambio Climático
+   HEADER AZUL DEGRADADO (como el index)
+   FOOTER COMPLETO DE EXTREMO A EXTREMO (SIN ESPACIOS)
+   =========================================== */
+
+/* RESET Y VARIABLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+}
+
+:root {
+    /* Paleta de cambio climático */
+    --primary-blue: #1a73e8;
+    --secondary-blue: #4285f4;
+    --light-blue: #8ab4f8;
+    --sky-blue: #d2e3fc;
+    --ocean-blue: #1e3a8a;
+    --storm-blue: #0f172a;
+    --ice-blue: #e0f2fe;
+    --dark-gray: #1e293b;
+    --medium-gray: #475569;
+    --light-gray: #f1f5f9;
+    --warning-yellow: #fbbf24;
+    --sun-yellow: #fcd34d;
+    --gold-yellow: #f59e0b;
+    --white: #ffffff;
+    --almost-white: #f8fafc;
+    
+    /* Variables de tema */
+    --bg-gradient: linear-gradient(135deg, 
+        var(--storm-blue) 0%, 
+        var(--ocean-blue) 30%, 
+        var(--primary-blue) 70%, 
+        var(--sky-blue) 100%);
+    
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    
+    /* Tipografía */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Poppins', sans-serif;
+    --font-accent: 'Quicksand', sans-serif;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: #ffffff;
+    color: var(--dark-gray);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Ocultamos el fondo animado del index */
+.planet-background {
+    display: none !important;
+}
+
+/* ===========================================
+   HEADER - AZUL DEGRADADO (FIJO)
+   =========================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(135deg, 
+        var(--storm-blue) 0%, 
+        var(--ocean-blue) 30%, 
+        var(--primary-blue) 70%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: headerSlideDown 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes headerSlideDown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(0); }
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Logo */
+.header-logo {
+    height: 65px;
+    width: auto;
+    filter: drop-shadow(0 0 10px rgba(138, 180, 248, 0.6));
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
+}
+
+/* ===========================================
+   MENÚ HORIZONTAL (TOP NAV)
+   =========================================== */
+.top-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 20px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--sun-yellow);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--sun-yellow);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* Dropdown */
+.nav-item-dropdown {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(138, 180, 248, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 220px;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sun-yellow);
+}
+
+.dropdown-menu li a i {
+    width: 20px;
+    text-align: center;
+    color: var(--light-blue);
+}
+
+.dropdown-toggle i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.nav-item-dropdown:hover .dropdown-toggle i {
+    transform: rotate(180deg);
+}
+
+/* ===========================================
+   HEADER ACTIONS - Botones
+   =========================================== */
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-community,
+.btn-share,
+.btn-highlight {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-community {
+    background: linear-gradient(135deg, 
+        rgba(26, 115, 232, 0.8), 
+        rgba(66, 133, 244, 0.6));
+    color: var(--white);
+    border: 1px solid rgba(138, 180, 248, 0.4);
+}
+
+.btn-community:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, 
+        rgba(26, 115, 232, 0.9), 
+        rgba(66, 133, 244, 0.7));
+    box-shadow: 0 10px 25px rgba(26, 115, 232, 0.3);
+    border-color: rgba(138, 180, 248, 0.6);
+}
+
+.btn-share {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--light-blue);
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-share:hover {
+    background: rgba(138, 180, 248, 0.2);
+    color: var(--white);
+    transform: rotate(180deg) scale(1.1);
+}
+
+.btn-highlight {
+    background: linear-gradient(135deg, 
+        var(--warning-yellow), 
+        var(--sun-yellow));
+    color: var(--dark-gray);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.btn-highlight:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, 
+        var(--sun-yellow), 
+        var(--warning-yellow));
+    box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+    border-color: rgba(251, 191, 36, 0.6);
+}
+
+/* Tooltip del botón comunidad */
+.btn-community {
+    position: relative;
+    overflow: visible !important;
+}
+
+.btn-community::after {
+    content: "ÚNETE A NUESTRA COMUNIDAD";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #f1f5f9;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid #334155;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.btn-community::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: #1e293b;
+    border-left: 1px solid #334155;
+    border-top: 1px solid #334155;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.btn-community:hover::after,
+.btn-community:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .btn-community::after {
+        content: "ÚNETE";
+        padding: 5px 12px;
+    }
+}
+
+/* ===========================================
+   CONTENIDO PRINCIPAL (CENTRADO)
+   =========================================== */
+.clima-content {
+    padding-top: 140px; /* Espacio para el header fijo */
+    padding-bottom: 0;
+    background-color: #ffffff;
+    width: 100%;
+}
+
+.container-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 40px 60px;
+}
+
+.clima-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--dark-gray);
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.clima-title .highlight {
+    color: var(--primary-blue);
+    border-bottom: 4px solid var(--sun-yellow);
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.clima-lead {
+    font-size: 1.3rem;
+    color: var(--medium-gray);
+    max-width: 100%;
+    margin-bottom: 50px;
+    font-family: var(--font-secondary);
+    line-height: 1.6;
+}
+
+/* Tarjetas de información */
+.clima-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    padding: 40px;
+    margin: 40px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+}
+
+.clima-card:hover {
+    box-shadow: 0 20px 40px rgba(26, 115, 232, 0.04);
+    border-color: #cbd5e1;
+}
+
+.clima-card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.clima-card h2 i {
+    color: var(--primary-blue);
+    font-size: 2rem;
+}
+
+.clima-card p {
+    color: var(--medium-gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.clima-card strong {
+    color: var(--primary-blue);
+}
+
+/* Cita destacada */
+.clima-quote {
+    background: #f8fafc;
+    border-left: 6px solid var(--sun-yellow);
+    padding: 30px 40px;
+    border-radius: 20px;
+    margin: 40px 0;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--dark-gray);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.clima-quote i {
+    color: var(--sun-yellow);
+    margin-right: 10px;
+}
+
+/* Listas */
+.clima-list {
+    margin: 25px 0;
+    padding: 0;
+}
+
+.clima-list li {
+    color: var(--medium-gray);
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.clima-list li i {
+    color: var(--primary-blue);
+    width: 24px;
+    font-size: 1.2rem;
+}
+
+/* Estadísticas */
+.clima-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.clima-stat-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 32px;
+    transition: all 0.3s ease;
+}
+
+.clima-stat-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-blue);
+}
+
+.clima-stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.clima-stat-label {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.clima-stat-item p {
+    color: var(--medium-gray);
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* Grid de emisores */
+.clima-emisores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.clima-emisor-tag {
+    background: #f1f5f9;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: var(--medium-gray);
+    font-size: 0.95rem;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.clima-emisor-tag:hover {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+/* ===========================================
+           ESTILOS EXISTENTES (SE MANTIENEN)
+           =========================================== */
+        .img-placeholder {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+            border: 2px dashed #b8d1f0;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #2c5282;
+            margin: 30px 0;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 20, 40, 0.05);
+        }
+        
+        .img-placeholder:hover {
+            background: linear-gradient(135deg, #e6f0fa 0%, #d9e8f5 100%);
+            border-color: #4299e1;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(66, 153, 225, 0.15);
+        }
+        
+        .img-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #4299e1;
+            opacity: 0.7;
+        }
+        
+        .img-placeholder span {
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        
+        .img-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #718096;
+            font-style: italic;
+            text-align: right;
+            width: 100%;
+            padding-right: 10px;
+        }
+        
+        .img-caption i {
+            font-size: 0.8rem;
+            margin-right: 5px;
+            color: #a0aec0;
+        }
+        
+        /* Separador visual */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #cbd5e0, #4299e1, #cbd5e0, transparent);
+            margin: 60px 0 40px;
+            width: 100%;
+        }
+        
+        /* Mejora en títulos de sección */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin: 50px 0 30px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 70%;
+            background: linear-gradient(180deg, var(--primary-blue), var(--warning-yellow));
+            border-radius: 10px;
+        }
+        
+        /* Título principal (exactamente el mismo estilo que el primer título) */
+        .clima-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .clima-title .highlight {
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--sun-yellow);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+        
+        .clima-lead {
+            font-size: 1.3rem;
+            color: var(--medium-gray);
+            max-width: 100%;
+            margin-bottom: 50px;
+            font-family: var(--font-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Badge de enfoque Panamá */
+        .panama-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f0f9ff, #e6f0fa);
+            padding: 8px 18px;
+            border-radius: 50px;
+            color: var(--ocean-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid #c9e2fa;
+        }
+        
+        .panama-badge i {
+            color: #fbbf24;
+        }
+        
+        /* ===========================================
+           ESTRUCTURA PARA IMPACTOS (SIN DROPDOWN)
+           =========================================== */
+        .impacto-seccion {
+            margin: 50px 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+        
+        .impacto-seccion:hover {
+            box-shadow: 0 20px 40px rgba(66, 153, 225, 0.06);
+            border-color: #cbd5e0;
+        }
+        
+        .impacto-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 20px;
+        }
+        
+        .impacto-icono {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f0f7ff, #e6f0fa);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #2c5282;
+            border: 1px solid rgba(66, 153, 225, 0.2);
+        }
+        
+        .impacto-titulo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
+        
+        .impacto-titulo span {
+            color: #4299e1;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-left: 15px;
+            background: #f0f7ff;
+            padding: 5px 12px;
+            border-radius: 30px;
+        }
+        
+        .impacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .impacto-item {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #edf2f7;
+            transition: all 0.2s ease;
+        }
+        
+        .impacto-item:hover {
+            background: #ffffff;
+            border-color: #cbd5e0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+        }
+        
+        .impacto-item h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .impacto-item h4 i {
+            color: #4299e1;
+            font-size: 1.1rem;
+        }
+        
+        .impacto-item p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        /* Estilos específicos para cada tipo de impacto */
+        .impacto-ambiental .impacto-icono { background: linear-gradient(135deg, #e6f7e6, #d1f0d1); color: #2e7d32; }
+        .impacto-ambiental .impacto-titulo span { background: #e6f7e6; color: #2e7d32; }
+        
+        .impacto-social .impacto-icono { background: linear-gradient(135deg, #e6f0ff, #d1e2ff); color: #1e4b8f; }
+        .impacto-social .impacto-titulo span { background: #e6f0ff; color: #1e4b8f; }
+        
+        .impacto-economico .impacto-icono { background: linear-gradient(135deg, #fff4e6, #ffe9d1); color: #b85e00; }
+        .impacto-economico .impacto-titulo span { background: #fff4e6; color: #b85e00; }
+        
+        /* ===========================================
+           MENÚ LATERAL GUÍA CON IMÁGENES
+           =========================================== */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            position: relative;
+            padding-top: 100px;
+        }
+        
+        .side-guide-menu {
+            width: 280px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border-right: 1px solid #e2e8f0;
+            padding: 30px 15px;
+            position: fixed;
+            left: 0;
+            top: 100px;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 900;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            
+            /* Firefox scrollbar (fina y transparente) */
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
+        }
+
+        /* Webkit Scrollbar (Chrome, Edge, Safari) */
+        .side-guide-menu::-webkit-scrollbar {
+            width: 4px; /* Muy delgada */
+        }
+        
+        .side-guide-menu::-webkit-scrollbar-track {
+            background: transparent; /* Fondo invisible */
+        }
+        
+        .side-guide-menu::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.05); /* Barra casi transparente */
+            border-radius: 10px;
+        }
+        
+        .side-guide-menu::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.15); /* Un poco más visible al pasar el mouse */
+        }
+        
+        .menu-header {
+            padding: 0 15px 20px 15px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+        
+        .menu-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ocean-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-header h3 i {
+            color: var(--primary-blue);
+        }
+        
+        .menu-header p {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 8px;
+        }
+        
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+        
+        .menu-item:hover {
+            transform: translateX(8px) translateY(-2px);
+            border-color: #4299e1;
+            box-shadow: 0 10px 20px rgba(66, 153, 225, 0.15);
+            background: linear-gradient(135deg, #ffffff, #f0f9ff);
+        }
+        
+        .menu-item.active {
+            border-left: 5px solid #4299e1;
+            background: linear-gradient(135deg, #ffffff, #ebf5ff);
+            border-color: #4299e1;
+            box-shadow: 0 8px 15px rgba(66, 153, 225, 0.1);
+        }
+        
+        .menu-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #d9e8f5, #c9e2fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #2c5282;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(66, 153, 225, 0.2);
+        }
+        
+        .menu-item:hover .menu-item-image {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #c9e2fa, #b8d1f0);
+        }
+        
+        .menu-item-content {
+            flex: 1;
+        }
+        
+        .menu-item-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+        }
+        
+        .menu-item-desc {
+            font-size: 0.75rem;
+            color: #718096;
+            line-height: 1.3;
+        }
+        
+        .clima-content {
+            flex: 1;
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            padding-top: 0;
+        }
+        
+        .container-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px 60px;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .section-anchor {
+            scroll-margin-top: 120px;
+        }
+        
+        @media (max-width: 1024px) {
+            .side-guide-menu {
+                width: 240px;
+            }
+            
+            .clima-content {
+                margin-left: 240px;
+                width: calc(100% - 240px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+                padding-top: 80px;
+            }
+            
+            .side-guide-menu {
+                position: relative;
+                width: 100%;
+                height: auto;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 20px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .menu-items {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .menu-item {
+                min-width: 200px;
+                white-space: normal;
+            }
+            
+            .clima-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .container-content {
+                padding: 30px 20px;
+            }
+            
+            .impacto-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impacto-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .clima-title {
+                font-size: 2.2rem;
+            }
+        }
+
+/* ===========================================
+   FOOTER - COMPLETO DE EXTREMO A EXTREMO
+   =========================================== */
+.footer {
+    padding: 60px 20px;
+    background: linear-gradient(180deg, 
+        rgba(30, 41, 59, 0.8) 0%, 
+        rgba(15, 23, 42, 0.9) 100%);
+    color: var(--white);
+    margin-top: 100px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        var(--light-blue) 0%, 
+        var(--secondary-blue) 25%, 
+        var(--sun-yellow) 50%, 
+        var(--warning-yellow) 75%, 
+        var(--light-blue) 100%);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-quote {
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-bottom: 40px;
+    line-height: 1.8;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.footer-quote i {
+    color: var(--sun-yellow);
+    margin: 0 15px;
+    animation: quoteIcon 2s ease-in-out infinite;
+}
+
+@keyframes quoteIcon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.footer-copy p {
+    margin: 10px 0;
+}
+
+.earth-message {
+    color: var(--light-blue);
+    font-weight: 600;
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.earth-message i {
+    color: var(--sun-yellow);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin: 0 10px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+@media (max-width: 1024px) {
+    .clima-title {
+        font-size: 2.8rem;
+    }
+    
+    .container-content {
+        max-width: 90%;
+    }
+    
+    .footer-content {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 20px;
+        height: 80px;
+    }
+    
+    .header-logo {
+        height: 50px;
+    }
+    
+    .top-nav {
+        display: none; /* Ocultar menú en móvil, usar menú hamburguesa */
+    }
+    
+    .clima-content {
+        padding-top: 120px;
+    }
+    
+    .clima-title {
+        font-size: 2.2rem;
+    }
+    
+    .clima-lead {
+        font-size: 1.1rem;
+    }
+    
+    .clima-card {
+        padding: 25px;
+    }
+    
+    .footer {
+        padding: 40px 20px;
+    }
+    
+    .container-content,
+    .footer-content {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        height: 45px;
+    }
+    
+    .header-actions .btn-community span,
+    .header-actions .btn-highlight span {
+        display: none;
+    }
+    
+    .btn-community, .btn-highlight {
+        width: 50px;
+        justify-content: center;
+    }
+    
+    .clima-title {
+        font-size: 1.8rem;
+    }
+}

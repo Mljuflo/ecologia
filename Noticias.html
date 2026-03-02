@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias Ambientales - KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           BASE — coherente con vulnerabilidad.html
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --primary-blue:   #1a73e8;
+            --secondary-blue: #4285f4;
+            --light-blue:     #8ab4f8;
+            --sky-blue:       #d2e3fc;
+            --ocean-blue:     #1e3a8a;
+            --storm-blue:     #0f172a;
+            --dark-gray:      #1e293b;
+            --medium-gray:    #475569;
+            --light-gray:     #f1f5f9;
+            --warning-yellow: #fbbf24;
+            --white:          #ffffff;
+            --border:         #e2e8f0;
+            --bg:             #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark-gray);
+        }
+
+        /* ============================================
+           HEADER — copia exacta de vulnerabilidad.html
+        ============================================ */
+        .header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 30%, #1a73e8 70%);
+            border-bottom: 1px solid rgba(255,255,255,.18);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; }
+
+        .header-logo {
+            height: 65px; width: auto;
+            filter: drop-shadow(0 0 10px rgba(138,180,248,.6));
+            transition: all .4s cubic-bezier(.175,.885,.32,1.275);
+        }
+        .header-logo:hover { transform: scale(1.05); }
+
+        .top-nav { flex: 1; display: flex; justify-content: center; margin: 0 20px; }
+
+        .nav-list {
+            display: flex; list-style: none;
+            gap: 30px; align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600; font-size: 1rem;
+            padding: 10px 0;
+            position: relative;
+            transition: color .3s;
+            display: flex; align-items: center; gap: 8px;
+            white-space: nowrap;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--warning-yellow); }
+        .nav-link::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--warning-yellow);
+            transition: width .3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .nav-item-dropdown { position: relative; display: flex; align-items: center; }
+
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(15,23,42,.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(138,180,248,.3);
+            border-radius: 15px; padding: 15px;
+            min-width: 220px; list-style: none;
+            opacity: 0; visibility: hidden;
+            transition: all .3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        }
+        .nav-item-dropdown:hover .dropdown-menu {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu li a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 20px; color: var(--white);
+            text-decoration: none; font-size: .95rem;
+            border-radius: 10px; transition: all .2s;
+        }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,.1); color: var(--warning-yellow); }
+
+        .header-actions { display: flex; gap: 15px; align-items: center; }
+
+        .btn-community, .btn-share, .btn-highlight {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; gap: 10px;
+            transition: all .4s cubic-bezier(.175,.885,.32,1.275);
+            font-size: .9rem;
+            backdrop-filter: blur(10px);
+            border: none;
+        }
+        .btn-community {
+            background: linear-gradient(135deg,rgba(26,115,232,.8),rgba(66,133,244,.6));
+            color: var(--white);
+            border: 1px solid rgba(138,180,248,.4);
+        }
+        .btn-community:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26,115,232,.3);
+        }
+        .btn-share {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            color: var(--light-blue);
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.2);
+        }
+        .btn-share:hover {
+            background: rgba(138,180,248,.2);
+            color: var(--white);
+            transform: rotate(180deg) scale(1.1);
+        }
+        .btn-highlight {
+            background: linear-gradient(135deg,var(--warning-yellow),#fcd34d);
+            color: var(--dark-gray);
+            border: 1px solid rgba(251,191,36,.4);
+        }
+        .btn-highlight:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(251,191,36,.3);
+        }
+
+        /* ============================================
+           PAGE LAYOUT
+        ============================================ */
+        .page-wrapper {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           HERO BANNER — limpio, sin gradientes de color
+        ============================================ */
+        .news-hero {
+            background: #ffffff;
+            padding: 56px 40px 46px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-breadcrumb {
+            font-size: .76rem; color: #94a3b8;
+            margin-bottom: 22px; letter-spacing: .5px;
+        }
+        .hero-breadcrumb span { color: var(--primary-blue); font-weight: 600; }
+
+        .hero-title {
+            font-size: clamp(3.2rem, 6vw, 5.5rem);
+            font-weight: 800; color: var(--dark-gray);
+            margin-bottom: 0; line-height: 1.05;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .hero-title .highlight {
+            color: var(--primary-blue);
+        }
+
+        .hero-subtitle { display: none; }
+
+        /* Search bar — sobre fondo blanco */
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 32px auto 24px;
+            background: #f1f5f9;
+            border: 1.5px solid var(--border);
+            border-radius: 12px; overflow: hidden;
+            transition: border-color .3s;
+        }
+        .search-bar:focus-within {
+            border-color: var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(26,115,232,.10);
+        }
+        .search-bar input {
+            flex: 1; background: transparent; border: none;
+            color: var(--dark-gray); padding: 14px 20px;
+            font-size: .92rem; outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .search-bar input::placeholder { color: #94a3b8; }
+        .search-bar button {
+            background: var(--warning-yellow);
+            border: none; color: #1e293b;
+            padding: 0 24px; cursor: pointer;
+            font-weight: 700; font-size: .9rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: background .25s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .search-bar button:hover { background: #f59e0b; }
+
+        /* Filtros — centrados, sobre blanco */
+        .filters {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            align-items: center; justify-content: center;
+        }
+        .filter-label {
+            font-size: .78rem; color: #94a3b8;
+            font-weight: 500; margin-right: 4px;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--medium-gray);
+            font-size: .82rem; font-weight: 600;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: all .2s;
+        }
+        .filter-btn:hover { border-color: var(--primary-blue); color: var(--primary-blue); background: #eff6ff; }
+        .filter-btn.active {
+            background: var(--warning-yellow);
+            border-color: var(--warning-yellow);
+            color: #1e293b;
+        }
+
+        /* ============================================
+           MAIN CONTENT
+        ============================================ */
+        .news-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 48px 40px 32px;
+        }
+
+        /* Section header — igual que vulnerabilidad */
+        .section-title {
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 24px;
+            display: flex; align-items: center; gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-title i { color: var(--primary-blue); }
+
+        /* ============================================
+           FEATURED CARD — grande, limpia
+        ============================================ */
+        .featured-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            margin-bottom: 48px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            transition: box-shadow .3s, transform .3s;
+        }
+        .featured-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,.10);
+            transform: translateY(-3px);
+        }
+
+        .feat-visual {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            min-height: 300px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5.5rem; color: rgba(255,255,255,.18);
+            position: relative;
+        }
+        /* Icono de categoría discreto */
+        .feat-visual i { position: relative; z-index: 1; }
+
+        .feat-label {
+            position: absolute; top: 18px; left: 18px;
+            background: var(--warning-yellow);
+            color: #1e293b;
+            font-size: .68rem; font-weight: 800;
+            padding: 5px 13px; border-radius: 6px;
+            letter-spacing: .8px; text-transform: uppercase;
+        }
+        .feat-date-tag {
+            position: absolute; bottom: 16px; left: 16px;
+            background: rgba(0,0,0,.45);
+            color: rgba(255,255,255,.9);
+            font-size: .72rem; padding: 5px 12px; border-radius: 6px;
+        }
+
+        .feat-body {
+            padding: 36px 32px;
+            display: flex; flex-direction: column;
+            justify-content: center; gap: 14px;
+            border-left: 1px solid var(--border);
+        }
+
+        .feat-cat-label {
+            font-size: .7rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--primary-blue);
+        }
+
+        .feat-body h2 {
+            font-size: clamp(1.2rem,1.8vw,1.6rem);
+            font-weight: 700; color: var(--dark-gray); line-height: 1.35;
+        }
+        .feat-body:hover h2 { color: var(--primary-blue); }
+
+        .feat-body p {
+            font-size: .9rem; color: var(--medium-gray);
+            line-height: 1.75; font-family: 'Poppins', sans-serif;
+        }
+
+        .feat-meta {
+            display: flex; gap: 18px;
+            font-size: .76rem; color: #94a3b8;
+        }
+        .feat-meta i { color: var(--warning-yellow); margin-right: 4px; }
+
+        .feat-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary-blue); font-weight: 700; font-size: .88rem;
+            text-decoration: none; align-self: flex-start;
+            padding: 9px 20px; border-radius: 8px;
+            border: 1.5px solid var(--primary-blue);
+            transition: all .25s;
+        }
+        .feat-link:hover { background: var(--primary-blue); color: #fff; }
+
+        /* ============================================
+           CARDS GRID — 3 columnas, blancas, simples
+        ============================================ */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+            margin-bottom: 16px;
+        }
+
+        .news-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+            display: flex; flex-direction: column;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+            transition: transform .25s, box-shadow .25s;
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,.09);
+        }
+        .news-card.hidden { display: none; }
+
+        .card-visual {
+            height: 148px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: rgba(255,255,255,.22);
+            position: relative;
+        }
+        /* Todas las imágenes en azul KUNAP — coherente, sin sobrecarga de colores */
+        .card-visual.clima     { background: linear-gradient(135deg,#1e3a8a,#2563eb); }
+        .card-visual.naturaleza{ background: linear-gradient(135deg,#14532d,#16a34a); }
+        .card-visual.ciclos    { background: linear-gradient(135deg,#0c4a6e,#0284c7); }
+        .card-visual.comunidad { background: linear-gradient(135deg,#3b0764,#7c3aed); }
+
+        .card-date {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(0,0,0,.45); color: rgba(255,255,255,.9);
+            font-size: .68rem; font-weight: 600;
+            padding: 3px 10px; border-radius: 5px;
+        }
+
+        .card-body {
+            padding: 18px 18px 16px;
+            flex: 1; display: flex; flex-direction: column; gap: 8px;
+        }
+
+        .cat-tag {
+            font-size: .65rem; font-weight: 700;
+            letter-spacing: .8px; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 5px;
+            align-self: flex-start;
+        }
+        /* Tags sutiles — una sola paleta azul con variantes suaves */
+        .tag-clima     { background: #dbeafe; color: #1e40af; }
+        .tag-naturaleza{ background: #dcfce7; color: #166534; }
+        .tag-ciclos    { background: #e0f2fe; color: #075985; }
+        .tag-comunidad { background: #ede9fe; color: #5b21b6; }
+
+        .card-title {
+            font-size: .97rem; font-weight: 700;
+            color: var(--dark-gray); line-height: 1.38;
+        }
+        .news-card:hover .card-title { color: var(--primary-blue); }
+
+        .card-excerpt {
+            font-size: .82rem; color: var(--medium-gray);
+            line-height: 1.65; flex: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+        }
+        .card-time { font-size: .74rem; color: #94a3b8; }
+        .card-time i { color: var(--warning-yellow); margin-right: 4px; }
+        .card-link {
+            font-size: .78rem; font-weight: 700;
+            color: var(--primary-blue); text-decoration: none;
+            display: flex; align-items: center; gap: 5px;
+            transition: gap .2s;
+        }
+        .card-link:hover { gap: 9px; }
+
+        /* ============================================
+           NO RESULTS
+        ============================================ */
+        .no-results {
+            display: none; text-align: center;
+            padding: 60px 20px;
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 20px; grid-column: 1/-1;
+            color: #94a3b8;
+        }
+        .no-results.show { display: block; }
+        .no-results i { font-size: 2rem; color: #cbd5e1; margin-bottom: 12px; display: block; }
+        .no-results p { font-size: .9rem; }
+
+        /* ============================================
+           LOAD MORE
+        ============================================ */
+        .load-more-wrap {
+            display: flex; justify-content: center;
+            margin: 28px 0 48px;
+        }
+        .load-more-btn {
+            padding: 13px 38px;
+            background: #fff; border: 2px solid var(--primary-blue);
+            color: var(--primary-blue); border-radius: 10px;
+            font-size: .88rem; font-weight: 700; cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            display: flex; align-items: center; gap: 9px;
+            transition: all .25s;
+        }
+        .load-more-btn:hover { background: var(--primary-blue); color: #fff; }
+        .load-more-btn i { transition: transform .3s; }
+        .load-more-btn:hover i { transform: translateY(3px); }
+
+        /* ============================================
+           LIST + SIDEBAR
+        ============================================ */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 28px;
+            margin-bottom: 48px;
+        }
+
+        .list-stack { display: flex; flex-direction: column; gap: 12px; }
+
+        .list-item {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden;
+            display: grid; grid-template-columns: 80px 1fr;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+            transition: transform .22s, box-shadow .22s;
+            cursor: pointer;
+        }
+        .list-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(0,0,0,.08);
+        }
+        .list-thumb {
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: rgba(255,255,255,.28);
+        }
+        .list-thumb.clima     { background: linear-gradient(135deg,#1e3a8a,#2563eb); }
+        .list-thumb.naturaleza{ background: linear-gradient(135deg,#14532d,#16a34a); }
+        .list-thumb.ciclos    { background: linear-gradient(135deg,#0c4a6e,#0284c7); }
+        .list-thumb.comunidad { background: linear-gradient(135deg,#3b0764,#7c3aed); }
+
+        .list-body {
+            padding: 13px 15px;
+            display: flex; flex-direction: column; gap: 5px;
+        }
+        .list-title {
+            font-size: .88rem; font-weight: 700;
+            color: var(--dark-gray); line-height: 1.32;
+        }
+        .list-item:hover .list-title { color: var(--primary-blue); }
+        .list-meta { font-size: .72rem; color: #94a3b8; display: flex; gap: 12px; }
+        .list-meta i { color: var(--warning-yellow); }
+        .list-link {
+            color: var(--primary-blue); font-size: .76rem; font-weight: 700;
+            text-decoration: none; align-self: flex-start;
+        }
+        .list-link:hover { text-decoration: underline; }
+
+        /* SIDEBAR */
+        .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+        .widget {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,.04);
+        }
+        .widget-head {
+            padding: 14px 18px;
+            background: linear-gradient(135deg,#1e3a8a,#1a73e8);
+            color: #fff; font-weight: 700; font-size: .88rem;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .widget-head i { color: var(--warning-yellow); }
+        .widget-body { padding: 14px 18px; }
+
+        .trend-row {
+            display: flex; gap: 11px; align-items: flex-start;
+            padding: 9px 0; border-bottom: 1px solid var(--border);
+            cursor: pointer; transition: transform .2s;
+        }
+        .trend-row:last-child { border-bottom: none; }
+        .trend-row:hover { transform: translateX(3px); }
+        .trend-num {
+            font-size: 1.3rem; font-weight: 800;
+            color: #e2e8f0; line-height: 1; width: 24px; flex-shrink: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .trend-info { flex: 1; }
+        .trend-title { font-size: .82rem; font-weight: 600; color: var(--dark-gray); line-height: 1.3; margin-bottom: 3px; }
+        .trend-row:hover .trend-title { color: var(--primary-blue); }
+        .trend-sub { font-size: .7rem; color: #94a3b8; }
+
+        .cat-list { display: flex; flex-direction: column; gap: 6px; }
+        .cat-btn {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg); cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .82rem; font-weight: 600;
+            color: var(--dark-gray); transition: all .2s;
+        }
+        .cat-btn:hover { border-color: var(--primary-blue); background: #eff6ff; color: var(--primary-blue); }
+        .cat-btn i { width: 16px; text-align: center; }
+        .cat-count { margin-left: auto; font-size: .72rem; color: #94a3b8; font-weight: 500; }
+
+        /* ============================================
+           NEWSLETTER — limpia, azul KUNAP
+        ============================================ */
+        .newsletter {
+            background: linear-gradient(180deg, rgba(30,41,59,0.8) 0%, rgba(15,23,42,0.9) 100%);
+            padding: 52px 40px 52px;
+        }
+        .newsletter-inner {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+        }
+        .nl-icon {
+            width: 64px; height: 64px;
+            background: rgba(251,191,36,.15);
+            border: 2px solid rgba(251,191,36,.3);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--warning-yellow); flex-shrink: 0;
+        }
+        .nl-text { flex: 1; min-width: 180px; }
+        .nl-text h3 { font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+        .nl-text p { font-size: .86rem; color: rgba(255,255,255,.6); font-family: 'Poppins', sans-serif; }
+        .nl-form {
+            display: flex; border-radius: 10px; overflow: hidden;
+            border: 1.5px solid rgba(255,255,255,.18);
+            min-width: 300px; transition: border-color .3s;
+        }
+        .nl-form:focus-within { border-color: var(--warning-yellow); }
+        .nl-form input {
+            flex: 1; background: rgba(255,255,255,.08); border: none;
+            color: #fff; padding: 13px 18px; font-size: .88rem; outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .nl-form input::placeholder { color: rgba(255,255,255,.38); }
+        .nl-form button {
+            background: var(--warning-yellow); border: none;
+            color: #1e293b; padding: 0 22px; font-weight: 700;
+            font-size: .86rem; cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: background .25s; white-space: nowrap;
+        }
+        .nl-form button:hover { background: #f59e0b; }
+
+
+
+        /* ============================================
+           FOOTER — idéntico a index-style.css
+        ============================================ */
+        .footer {
+            padding: 60px 20px;
+            background: linear-gradient(180deg,
+                rgba(30,41,59,0.8) 0%,
+                rgba(15,23,42,0.9) 100%);
+            color: #ffffff;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(90deg,
+                #8ab4f8 0%,
+                #4285f4 25%,
+                #fcd34d 50%,
+                #fbbf24 75%,
+                #8ab4f8 100%);
+            background-size: 200% 100%;
+            animation: gradientFlow 3s linear infinite;
+        }
+        @keyframes gradientFlow {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-message { margin-bottom: 0; }
+        .footer-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .footer-quote i {
+            color: #fcd34d;
+            margin: 0 15px;
+            animation: quoteIcon 2s ease-in-out infinite;
+        }
+        @keyframes quoteIcon {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.2); }
+        }
+        .footer-copy {
+            border-top: 1px solid rgba(255,255,255,0.10);
+            padding-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        .footer-copy p { margin: 10px 0; }
+        .earth-message {
+            color: #8ab4f8;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        .earth-message i {
+            color: #fcd34d;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 0 10px;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.2); }
+        }
+        /* Back button INSIDE footer */
+        .back-in-footer {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.10);
+        }
+        .back-btn-footer {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 12px 30px;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            border-radius: 10px; color: rgba(255,255,255,0.80);
+            text-decoration: none; font-weight: 600; font-size: .88rem;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(255,255,255,0.07);
+            transition: all .25s;
+        }
+        .back-btn-footer:hover {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+            transform: translateX(-4px);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 960px) {
+            .featured-card { grid-template-columns: 1fr; }
+            .feat-visual { min-height: 200px; }
+            .cards-grid { grid-template-columns: repeat(2,1fr); }
+            .two-col { grid-template-columns: 1fr; }
+            .sidebar { display: grid; grid-template-columns: repeat(2,1fr); }
+            .news-content { padding: 36px 20px 20px; }
+            .news-hero { padding: 44px 20px 36px; }
+            .hero-title { white-space: normal; font-size: 2.4rem; letter-spacing: 1px; }
+            .newsletter { padding: 36px 24px; }
+        }
+        @media (max-width: 600px) {
+            .header { padding: 0 20px; height: 80px; }
+            .header-logo { height: 50px; }
+            .nav-list { gap: 12px; }
+            .nav-link { font-size: .85rem; }
+            .page-wrapper { padding-top: 80px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .sidebar { grid-template-columns: 1fr; }
+            .newsletter-inner { flex-direction: column; align-items: flex-start; }
+            .nl-form { min-width: auto; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- ══════════════════════════════════════════
+         HEADER — idéntico a vulnerabilidad.html
+    ══════════════════════════════════════════ -->
+    <header class="header">
+        <div class="header-left">
+            <img src="IMG/KUNAP-LOGO.png" alt="KUNAP" class="header-logo">
+        </div>
+        <nav class="top-nav">
+            <ul class="nav-list">
+                <li><a href="index.html"       class="nav-link">Inicio</a></li>
+                <li><a href="Clima.html"        class="nav-link">Cambio Climático</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Estrategias <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="adaptacion.html"><i class="fas fa-arrows-alt-h"></i> Adaptación</a></li>
+                        <li><a href="resiliencia.html"><i class="fas fa-shield-alt"></i> Resiliencia</a></li>
+                        <li><a href="mitigacion.html"><i class="fas fa-leaf"></i> Mitigación</a></li>
+                    </ul>
+                </li>
+                <li><a href="vulnerabilidad.html" class="nav-link">Vulnerabilidad</a></li>
+                <li><a href="Noticias.html"    class="nav-link active">Noticias</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="btn-community" onclick="window.location.href='foro.html'">
+                <i class="fas fa-users"></i><span>Comunidad</span>
+            </button>
+            <button class="btn-share" id="shareBtn">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button class="btn-highlight" onclick="window.location.href='registro.html'">
+                <i class="fas fa-user-plus"></i><span>Registrarse</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════ -->
+    <section class="news-hero">
+        <div class="hero-inner">
+            <h1 class="hero-title">
+                Noticias <span class="highlight">Ambientales</span>
+            </h1>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput"
+                       placeholder="Buscar noticias sobre Panamá…" autocomplete="off">
+                <button id="searchBtn"><i class="fas fa-search"></i> Buscar</button>
+            </div>
+
+            <div class="filters">
+                <span class="filter-label">Filtrar:</span>
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="clima">Clima</button>
+                <button class="filter-btn" data-filter="naturaleza">Naturaleza</button>
+                <button class="filter-btn" data-filter="ciclos">Recursos Hídricos</button>
+                <button class="filter-btn" data-filter="comunidad">Comunidad</button>
+            </div>
+        </div>
+    </section>
+
+  <!-- ============================================
+     CONTENIDO PRINCIPAL - CON ESPACIOS PARA IMÁGENES
+     (cada <div class="card-visual"> tiene su espacio)
+============================================ -->
+<main class="news-content">
+
+    <!-- NOTICIA PRINCIPAL -->
+    <h2 class="section-title"><i class="fas fa-star"></i> Noticia Principal</h2>
+
+    <article class="featured-card" data-category="clima">
+        <div class="feat-visual">
+            <!-- ======================================== -->
+            <!-- ESPACIO PARA IMAGEN REAL - NOTICIA 1    -->
+            <!-- COLOCA AQUÍ TU ETIQUETA <img> CON EL LINK -->
+            <!-- Ejemplo:                                  -->
+            <img src="https://media.telemetro.com/p/3b51124a6f13760098c3f7aa593a7e37/adjuntos/311/imagenes/018/806/0018806309/855x0/smart/vientos-imhpawebp.png" 
+            alt="Temporada seca Panamá 2026"  
+            style="width:100%; height:100%;      
+            object-fit:cover;">          
+            <!-- ======================================== -->
+            
+            <!-- MANTENDRÁS EL ÍCONO COMO RESPALDO -->
+            <i class="fas fa-temperature-high" style="position:absolute; opacity:0.3; font-size:8rem;"></i>
+            <span class="feat-label">Destacado</span>
+            <span class="feat-date-tag"><i class="fas fa-calendar-alt"></i> 6 Feb 2026 · IMHPA</span>
+        </div>
+        <div class="feat-body">
+            <div class="feat-cat-label">Clima · Panamá</div>
+            <h2>Temporada seca será más larga e irregular por El Niño, advierte IMHPA</h2>
+            <p>La directora del IMHPA, Luz Graciela Calzadilla, informó que Panamá enfrenta una temporada seca atípica por calentamiento global. Se espera la llegada del Fenómeno de El Niño para el trimestre abril-junio, extendiendo la sequía. Vientos fuertes persistirán hasta el 9 de febrero debido a frentes fríos del norte con inusual fuerza.</p>
+            <div class="feat-meta">
+                <span><i class="fas fa-clock"></i> 5 min de lectura</span>
+                <span><i class="fas fa-map-marker-alt"></i> Panamá</span>
+                <span><i class="fas fa-newspaper"></i> Fuente: IMHPA / Telemetro</span>
+            </div>
+            <a href="NOTICIAS-CLIMA/temporada-seca-el-nino-feb2026.html" class="feat-link">Leer artículo completo <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </article>
+
+    <!-- ÚLTIMAS NOTICIAS -->
+    <h2 class="section-title"><i class="fas fa-clock"></i> Últimas Noticias</h2>
+
+    <div class="cards-grid" id="mainGrid">
+
+        <!-- NOTICIA 2 - CORREGIDA -->
+<article class="news-card" data-category="clima">
+    <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+        <img src="https://www.infobae.com/resizer/v2/6JNBHNMO4FCFJNPQWBZEIVJKSE.jpg?auth=dac111113faa4ec10716a85ca72c2977b01b12473609c3fa1f4ec5967b5e83ef&smart=true&width=992&height=557&quality=85"      
+             alt="Mapa climático El Niño"    
+             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+        <!-- El ícono ahora tiene z-index menor y puede eliminarse si no lo quieres -->
+        <i class="fas fa-cloud-sun" style="position: relative; z-index: 2; font-size:3rem; opacity:0.3; color: white;"></i>
+        <span class="card-date" style="position: relative; z-index: 3;"></span>
+    </div>
+    <div class="card-body">
+        <span class="cat-tag tag-clima">Clima · IMHPA</span>
+        <h3 class="card-title">El Niño vuelve al radar climático de Panamá con probabilidad superior al 40%</h3>
+        <p class="card-excerpt">Alcely Lau, directora de Climatología del IMHPA, informó que modelos internacionales muestran señales de un cambio progresivo que podría desembocar en un nuevo episodio de El Niño hacia la segunda mitad de 2026. Entre junio y septiembre la probabilidad supera el 40%.</p>
+        <div class="card-footer">
+            <span class="card-time"><i class="fas fa-clock"></i> 4 min</span>
+            <a href="NOTICIAS-CLIMA/el-nino-radar-climatico-ene2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</article>
+
+        <!-- NOTICIA 3 -->
+        <article class="news-card" data-category="ciclos">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://videocdn.cdnpk.net/videos/07f06830-93c5-43c5-ba60-99a4fc81882f/horizontal/thumbnails/large.jpg"       
+            alt="Lago Gatún compuertas"      
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <i class="fas fa-water" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">7 Feb 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-ciclos">Recursos Hídricos · ACP</span>
+                <h3 class="card-title">Lago Gatún alcanza nivel máximo y Canal realiza descarga preventiva histórica</h3>
+                <p class="card-excerpt">La Autoridad del Canal de Panamá inició descarga preventiva de agua desde la represa de Gatún tras significativas lluvias. El lago alcanzó 88.93 pies, muy superior al promedio histórico de 85.3 pies, revirtiendo la severa sequía del año anterior.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 6 min</span>
+                    <a href="NOTICIAS-CLIMA/lago-gatun-nivel-maximo-feb2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 4 -->
+        <article class="news-card" data-category="comunidad">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+                <img src="https://miambiente.gob.pa/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-26-at-11.01.49-AM.jpeg"    
+                alt="Impact Panama 2026 evento"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <i class="fas fa-hand-holding-heart" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">22 Ene 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-comunidad">Comunidad · MiAmbiente</span>
+                <h3 class="card-title">MiAmbiente participa en lanzamiento de serie ambiental Impact Panama 2026</h3>
+                <p class="card-excerpt">El Ministerio de Ambiente participó en "Impact Panama: Environmental Action for a Sustainable Future", organizado por Holland House con apoyo de la Embajada de Países Bajos. Participaron Sumarse, The Ocean Cleanup y Fundación Botellas de Amor.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 3 min</span>
+                    <a href="NOTICIAS-CLIMA/miambiente-impact-panama-ene2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 5 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="naturaleza">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+                <img src="https://miambiente.gob.pa/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-06-at-5.15.35-PM.jpeg"   
+                alt="Mina Cobre Panamá"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <i class="fas fa-mountain" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">5 Feb 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-naturaleza">Naturaleza · MiAmbiente</span>
+                <h3 class="card-title">MiAmbiente publica tercer informe de avance de auditoría a Mina de Cobre Panamá</h3>
+                <p class="card-excerpt">El Ministerio de Ambiente publicó el Tercer Informe Mensual de Avance de la Auditoría Integral al Proyecto Mina de Cobre Panamá, elaborado por SGS Panamá bajo supervisión de MiAmbiente. Verifica cumplimiento de 370 compromisos ambientales.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 5 min</span>
+                    <a href="NOTICIAS-CLIMA/auditoria-cobre-panama-feb2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 6 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="comunidad">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://www.catie.ac.cr/wp-content/uploads/2026/01/kusapin1.jpg"   
+                alt="Comunidad Kusapín Ngäbe Buglé"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <!-- ======================================== -->
+                <i class="fas fa-users-cog" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">15 Ene 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-comunidad">Comunidad · CATIE</span>
+                <h3 class="card-title">Fortalecimiento de capacidades para adaptación climática en Kusapín, Ngäbe Buglé</h3>
+                <p class="card-excerpt">En el marco del proyecto "Kusapín se adapta", CATIE capacitó a 23 representantes de MiAMBIENTE, MIDA, MINSA y comunidades indígenas en adaptación al cambio climático con enfoque intercultural y soluciones basadas en naturaleza.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 4 min</span>
+                    <a href="NOTICIAS-CLIMA/kusapin-adaptacion-climatica-ene2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 7 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="clima">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://media.telemetro.com/p/2a644f39724ce573ad6f4d027601d392/adjuntos/311/imagenes/018/989/0018989633/855x0/smart/golfo-panama-instituto-stmith-sonian-panama.png"    
+                alt="Golfo de Panamá satélite"    
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+        
+                <i class="fas fa-fish" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">20 Ene 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-clima">Clima · Investigación</span>
+                <h3 class="card-title">Científicos confirman colapso del sistema de surgencia en el Golfo de Panamá</h3>
+                <p class="card-excerpt">Por primera vez en décadas, el ascenso masivo de aguas profundas frías no se produjo debido al debilitamiento sin precedentes de los vientos alisios. Esto provocó caída de fitoplancton, afectando pesca artesanal de sardina y arrecifes de coral.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 6 min</span>
+                    <a href="NOTICIAS-CLIMA/colapso-surgencia-golfo-panama-ene2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 8 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="comunidad">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://www.laestrella.com.pa/binrepository/699x466/0c1/699d466/none/199516884/SGJA/1001759800_181-12559888_20260211102122.jpg"
+                alt="Interconexión eléctrica mapa"    
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+        
+                <i class="fas fa-bolt" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">10 Feb 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-comunidad">Comunidad · MiAmbiente</span>
+                <h3 class="card-title">MiAmbiente admite estudio ambiental de Interconexión Eléctrica Panamá-Colombia</h3>
+                <p class="card-excerpt">El Ministerio de Ambiente admitió el estudio de impacto ambiental del proyecto. El eje social y ambiental requiere aprobación de comunidades comarcales (Guna Yala, Wargandí). Incluye corredor ambiental sostenible y electrificación rural.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 7 min</span>
+                    <a href="NOTICIAS-CLIMA/interconexion-electrica-estudio-feb2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 9 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="clima">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://destinopanama.com.pa/wp-content/uploads/2026/02/Condiciones-climaticas.jpeg"
+                alt="La ingeniera Luz Graciela de Calzadilla, directora general del IMHPA "
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <i class="fas fa-wind" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">30 Ene 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-clima">Clima · IMHPA</span>
+                <h3 class="card-title">Pronóstico IMHPA para febrero-marzo 2026: vientos fuertes y descensos de temperatura</h3>
+                <p class="card-excerpt">Febrero será el segundo mes de temporada seca con valores de lluvia más bajos en el Pacífico, caracterizado por vientos más fuertes del norte y descensos de temperatura por frentes fríos en Bocas del Toro, Ngäbe Buglé y Chiriquí.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 3 min</span>
+                    <a href="NOTICIAS-CLIMA/pronostico-imhpa-feb-mar2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <!-- NOTICIA 10 (oculta inicialmente) -->
+        <article class="news-card hidden" data-category="comunidad">
+            <div class="card-visual" style="position: relative; overflow: hidden; padding: 0;">
+            <img src="https://elcapitalfinanciero.com/wp-content/uploads/2022/03/botellas-panama1.jpg"
+                alt="The Ocean Cleanup Panamá"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+                <i class="fas fa-recycle" style="font-size:3rem; opacity:0.5;"></i>
+                <span class="card-date">22 Ene 2026</span>
+            </div>
+            <div class="card-body">
+                <span class="cat-tag tag-comunidad">Comunidad · MiAmbiente</span>
+                <h3 class="card-title">The Ocean Cleanup y Fundación Botellas de Amor participan en Impact Panama 2026</h3>
+                <p class="card-excerpt">Durante Impact Panama 2026, organizaciones ambientales presentaron iniciativas de impacto en Panamá, intercambiando experiencias sobre gestión integral de residuos, economía circular y reciclaje con sector público y privado.</p>
+                <div class="card-footer">
+                    <span class="card-time"><i class="fas fa-clock"></i> 4 min</span>
+                    <a href="NOTICIAS-CLIMA/the-ocean-cleanup-impact-panama-ene2026.html" class="card-link">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </article>
+
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <p>No se encontraron noticias con ese criterio.</p>
+        </div>
+    </div>
+
+    <div class="load-more-wrap">
+        <button class="load-more-btn" id="loadMoreBtn">
+            Cargar más noticias <i class="fas fa-chevron-down"></i>
+        </button>
+    </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- FOOTER CORREGIDO - EXTREMO A EXTREMO -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-message">
+            <p class="footer-quote">
+                <i class="fas fa-quote-left"></i>
+                KUNAP es un espacio donde la información, la comunidad y la conciencia se conectan para cuidar la vida.
+                <i class="fas fa-quote-right"></i>
+            </p>
+        </div>
+        <div class="footer-copy">
+            <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+            <p class="earth-message"><i class="fas fa-heart"></i> Cuidemos nuestro hogar</p>
+        </div>
+        <div class="back-in-footer">
+            <a href="index.html" class="back-btn-footer">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </a>
+        </div>
+    </div>
+</footer>
+<script>
+(() => {
+    /* ── FILTER ── */
+    const filterBtns  = document.querySelectorAll('.filter-btn, .cat-btn');
+    const heroFilters = document.querySelectorAll('.filter-btn');
+    const cards       = document.querySelectorAll('#mainGrid .news-card');
+    const listItems   = document.querySelectorAll('#listGrid .list-item');
+    const featured    = document.querySelector('.featured-card');
+    const noResults   = document.getElementById('noResults');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    let moreLoaded    = false;
+
+    function applyFilter(cat) {
+        let visible = 0;
+        cards.forEach(c => {
+            const skip = c.classList.contains('hidden') && !moreLoaded;
+            const match = cat === 'all' || c.dataset.category === cat;
+            c.style.display = (match && !skip) ? 'flex' : 'none';
+            if (match && !skip) visible++;
+        });
+        listItems.forEach(c => {
+            c.style.display = (cat === 'all' || c.dataset.category === cat) ? 'grid' : 'none';
+        });
+        if (featured) {
+            featured.style.display = (cat === 'all' || featured.dataset.category === cat) ? 'grid' : 'none';
+        }
+        noResults.classList.toggle('show', visible === 0);
+    }
+
+    heroFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            heroFilters.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilter(btn.dataset.filter);
+        });
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cat = btn.dataset.filter;
+            heroFilters.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+            applyFilter(cat);
+            document.querySelector('.news-hero').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    /* ── LOAD MORE ── */
+    loadMoreBtn.addEventListener('click', () => {
+        document.querySelectorAll('#mainGrid .news-card.hidden').forEach(c => {
+            c.classList.remove('hidden');
+            c.style.display = 'flex';
+        });
+        moreLoaded = true;
+        loadMoreBtn.style.display = 'none';
+        const active = document.querySelector('.filter-btn.active');
+        if (active) applyFilter(active.dataset.filter);
+    });
+
+    /* ── SEARCH ── */
+    function doSearch() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        heroFilters.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        if (!q) { applyFilter('all'); return; }
+        let visible = 0;
+        cards.forEach(c => {
+            const match = c.innerText.toLowerCase().includes(q);
+            c.style.display = match ? 'flex' : 'none';
+            if (match) visible++;
+        });
+        listItems.forEach(c => {
+            c.style.display = c.innerText.toLowerCase().includes(q) ? 'grid' : 'none';
+        });
+        if (featured) featured.style.display = featured.innerText.toLowerCase().includes(q) ? 'grid' : 'none';
+        noResults.classList.toggle('show', visible === 0);
+    }
+    document.getElementById('searchBtn').addEventListener('click', doSearch);
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') doSearch();
+    });
+
+    /* ── NEWSLETTER ── */
+    document.getElementById('nlBtn').addEventListener('click', () => {
+        const email = document.getElementById('emailInput').value.trim();
+        if (!email || !email.includes('@')) {
+            alert('Por favor ingresa un correo válido.');
+            return;
+        }
+        alert(`¡Gracias! Quedaste suscrito con: ${email}`);
+        document.getElementById('emailInput').value = '';
+    });
+
+    /* ── SHARE ── */
+    document.getElementById('shareBtn').addEventListener('click', () => {
+        if (navigator.share) {
+            navigator.share({ title: 'Noticias KUNAP', url: window.location.href });
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert('¡Enlace copiado al portapapeles!');
+        }
+    });
+})();
+</script>
+</body>
+</html>

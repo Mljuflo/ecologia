@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptación al Cambio Climático - KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ===== ESTILOS GENERALES (basados en clima-style.css, con verde) ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        :root {
+            --primary: #2e7d5e;
+            --primary-light: #4caf50;
+            --accent: #ffb74d;
+            --dark: #1e3a2f;
+            --medium: #2c5e4a;
+            --light: #e8f5e9;
+            --glass-bg: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.18);
+            --dark-gray: #1e293b;
+            --medium-gray: #475569;
+            --light-gray: #f1f5f9;
+            --warning-yellow: #fbbf24;
+        }
+        body { background: #f8fafc; color: var(--dark-gray); }
+
+        /* HEADER AZUL (igual que index) */
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 30%, #1a73e8 70%);
+            border-bottom: 1px solid rgba(255,255,255,0.18);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: headerSlideDown 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+        }
+        @keyframes headerSlideDown { 0% { transform: translateY(-100%); } 100% { transform: translateY(0); } }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .header-logo { height: 65px; width: auto; filter: drop-shadow(0 0 10px rgba(138,180,248,0.6)); transition: all 0.4s; }
+        .header-logo:hover { transform: scale(1.05); }
+        .top-nav { flex: 1; display: flex; justify-content: center; margin: 0 20px; }
+        .nav-list { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-link { color: white; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 10px 0; position: relative; transition: color 0.3s; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .nav-link:hover, .nav-link.active { color: var(--warning-yellow); }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--warning-yellow); transition: width 0.3s; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-item-dropdown { position: relative; display: flex; align-items: center; }
+        .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: rgba(15,23,42,0.95); backdrop-filter: blur(20px); border: 1px solid rgba(138,180,248,0.3); border-radius: 15px; padding: 15px; min-width: 220px; list-style: none; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .nav-item-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .dropdown-menu li a { display: flex; align-items: center; gap: 10px; padding: 12px 20px; color: white; text-decoration: none; font-size: 0.95rem; border-radius: 10px; transition: all 0.2s; }
+        .dropdown-menu li a:hover { background: rgba(255,255,255,0.1); color: var(--warning-yellow); }
+        .dropdown-menu li a i { width: 20px; text-align: center; color: #8ab4f8; }
+        .dropdown-toggle i { font-size: 0.8rem; transition: transform 0.3s; }
+        .nav-item-dropdown:hover .dropdown-toggle i { transform: rotate(180deg); }
+        .header-actions { display: flex; gap: 15px; align-items: center; }
+        .btn-community, .btn-share, .btn-highlight { padding: 12px 25px; border: none; border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.4s; font-size: 0.9rem; backdrop-filter: blur(10px); }
+        .btn-community { background: linear-gradient(135deg, rgba(26,115,232,0.8), rgba(66,133,244,0.6)); color: white; border: 1px solid rgba(138,180,248,0.4); }
+        .btn-community:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(26,115,232,0.3); }
+        .btn-share { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.1); color: #8ab4f8; justify-content: center; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-share:hover { background: rgba(138,180,248,0.2); color: white; transform: rotate(180deg) scale(1.1); }
+        .btn-highlight { background: linear-gradient(135deg, var(--warning-yellow), #fcd34d); color: var(--dark-gray); border: 1px solid rgba(251,191,36,0.4); }
+        .btn-highlight:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(251,191,36,0.3); }
+
+        /* MAIN WRAPPER Y MENÚ LATERAL (verde) */
+        .main-wrapper { display: flex; padding-top: 100px; min-height: calc(100vh - 100px); }
+        .side-guide-menu {
+            width: 280px; background: linear-gradient(180deg, #f0f9f5 0%, #e0f2e9 100%);
+            border-right: 1px solid #c8e6d9; padding: 30px 15px; position: fixed;
+            left: 0; top: 100px; bottom: 0; overflow-y: auto; z-index: 900;
+        }
+        .menu-header { padding: 0 15px 20px; border-bottom: 2px solid #c8e6d9; margin-bottom: 25px; }
+        .menu-header h3 { font-size: 1.3rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+        .menu-header p { font-size: 0.85rem; color: #2c5e4a; margin-top: 8px; }
+        .menu-items { display: flex; flex-direction: column; gap: 12px; }
+        .menu-item {
+            display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 18px;
+            background: white; border: 1px solid #c8e6d9; transition: all 0.3s;
+            cursor: pointer; text-decoration: none; color: inherit;
+        }
+        .menu-item:hover { transform: translateX(8px) translateY(-2px); border-color: var(--primary); background: linear-gradient(135deg, #ffffff, #e0f2e9); }
+        .menu-item.active { border-left: 5px solid var(--primary); background: linear-gradient(135deg, #ffffff, #d4edda); border-color: var(--primary); }
+        .menu-item-image { width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, #d4edda, #c8e6d9); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--dark); flex-shrink: 0; }
+        .menu-item-content { flex: 1; }
+        .menu-item-title { font-weight: 700; font-size: 1rem; color: var(--dark-gray); margin-bottom: 4px; }
+        .menu-item-desc { font-size: 0.75rem; color: #718096; line-height: 1.3; }
+
+        /* CONTENIDO PRINCIPAL */
+        .estrategia-content {
+            flex: 1;
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            padding: 40px;
+        }
+        .container-content { max-width: 1200px; margin: 0 auto; }
+        /* Todas las secciones visibles */
+        .content-section {
+            display: block;
+            margin-bottom: 80px;
+            scroll-margin-top: 120px;
+        }
+        .content-section:last-child { margin-bottom: 0; }
+
+        .page-title { font-size: 3.2rem; font-weight: 800; color: var(--dark-gray); margin-bottom: 20px; line-height: 1.1; }
+        .page-title .highlight { color: var(--primary); border-bottom: 4px solid var(--accent); display: inline-block; padding-bottom: 4px; }
+        .lead-text { font-size: 1.3rem; color: var(--medium-gray); margin-bottom: 40px; font-family: 'Poppins', sans-serif; line-height: 1.6; }
+
+        .info-card { background: white; border: 1px solid #e2e8f0; border-radius: 30px; padding: 40px; margin: 40px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .info-card h2 { font-size: 2rem; font-weight: 700; color: var(--dark-gray); margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        .info-card h2 i { color: var(--primary); }
+        .info-card p { color: var(--medium-gray); line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; }
+
+        .img-placeholder { width: 100%; margin: 30px 0; }
+        .img-placeholder img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .img-caption { margin-top: 10px; font-size: 0.85rem; color: #718096; text-align: right; }
+        .img-caption i { margin-right: 5px; }
+
+        .section-title { font-size: 2.2rem; font-weight: 700; color: var(--dark-gray); margin: 50px 0 30px; position: relative; padding-left: 20px; }
+        .section-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 6px; height: 70%; background: linear-gradient(180deg, var(--primary), var(--accent)); border-radius: 10px; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 25px; margin: 30px 0; }
+        .estrategia-card { background: #f8fafc; border-radius: 24px; padding: 30px 25px; border: 1px solid #edf2f7; transition: 0.2s; text-align: center; }
+        .estrategia-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .estrategia-card i { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .estrategia-card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--dark-gray); }
+        .estrategia-card p { color: var(--medium-gray); line-height: 1.6; }
+
+        .clima-list { margin: 25px 0; padding: 0; }
+        .clima-list li { color: var(--medium-gray); margin-bottom: 15px; font-size: 1.05rem; list-style: none; display: flex; align-items: center; gap: 12px; }
+        .clima-list li i { color: var(--primary); width: 24px; font-size: 1.2rem; }
+
+        .clima-quote { background: #f0f9f5; border-left: 6px solid var(--accent); padding: 30px 40px; border-radius: 20px; margin: 40px 0; font-style: italic; font-size: 1.2rem; color: var(--dark); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .clima-quote i { color: var(--accent); margin-right: 10px; }
+
+        /* Contenedor de gráfica más pequeño */
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            margin: 30px auto;
+            max-width: 600px;
+        }
+        .chart-container canvas {
+            width: 100% !important;
+            height: 250px !important;
+        }
+        .chart-source { font-size: 0.85rem; color: #718096; margin-top: 10px; text-align: right; }
+
+        .recursos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; margin: 30px 0; }
+        .recurso-item { background: #f8fafc; border: 1px solid #edf2f7; border-radius: 20px; padding: 20px; text-decoration: none; color: var(--dark-gray); display: flex; align-items: center; gap: 15px; transition: 0.2s; }
+        .recurso-item:hover { background: white; border-color: var(--primary); transform: translateY(-3px); }
+        .recurso-item i { font-size: 2rem; color: var(--primary); }
+
+        .footer { padding: 60px 20px; background: linear-gradient(180deg, rgba(30,58,47,0.8) 0%, rgba(15,42,31,0.9) 100%); color: white; margin-top: 100px; width: 100%; }
+        .footer-content { max-width: 1400px; margin: 0 auto; text-align: center; }
+        .footer-quote { font-size: 1.3rem; font-style: italic; margin-bottom: 40px; line-height: 1.8; max-width: 800px; margin: 0 auto; padding: 30px; background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); border-radius: 20px; border: 1px solid var(--glass-border); }
+        .footer-quote i { color: var(--accent); margin: 0 15px; }
+        .footer-copy { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px; font-size: 0.9rem; opacity: 0.7; }
+        .earth-message { color: var(--primary-light); font-weight: 600; margin-top: 20px; }
+        .earth-message i { color: var(--accent); animation: heartbeat 1.5s infinite; margin: 0 10px; }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        @media (max-width: 1024px) { .side-guide-menu { width: 240px; } .estrategia-content { margin-left: 240px; width: calc(100% - 240px); } }
+        @media (max-width: 768px) {
+            .side-guide-menu { position: relative; width: 100%; height: auto; top: 0; border-right: none; border-bottom: 1px solid #c8e6d9; padding: 20px; overflow-x: auto; }
+            .menu-items { flex-direction: row; overflow-x: auto; }
+            .menu-item { min-width: 200px; }
+            .estrategia-content { margin-left: 0; width: 100%; padding: 30px 20px; }
+            .page-title { font-size: 2.2rem; }
+            .chart-container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="IMG/KUNAP-LOGO.png" alt="KUNAP logo" class="header-logo">
+        </div>
+        <nav class="top-nav">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="Clima.html" class="nav-link">Cambio Climático</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active">Estrategias<i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="adaptacion.html"><i class="fas fa-arrows-alt-h"></i> Adaptación</a></li>
+                        <li><a href="resiliencia.html"><i class="fas fa-shield-alt"></i> Resiliencia</a></li>
+                        <li><a href="mitigacion.html"><i class="fas fa-leaf"></i> Mitigación</a></li>
+                    </ul>
+                </li>
+                <li><a href="vulnerabilidad.html" class="nav-link">Vulnerabilidad</a></li>
+                <li><a href="Noticias.html" class="nav-link">Noticias</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button class="btn-community" onclick="window.location.href='foro.html'"><i class="fas fa-users"></i><span>Comunidad</span></button>
+            <button class="btn-share"><i class="fas fa-share-alt"></i></button>
+            <button class="btn-highlight" onclick="window.location.href='registro.html'"><i class="fas fa-user-plus"></i><span>Registrarse</span></button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <aside class="side-guide-menu">
+            <div class="menu-header">
+                <h3><i class="fas fa-compass"></i> En esta página</h3>
+                <p>Navegación rápida</p>
+            </div>
+            <div class="menu-items">
+                <a href="#definicion" class="menu-item"><div class="menu-item-image"><i class="fas fa-question-circle"></i></div><div class="menu-item-content"><div class="menu-item-title">¿Qué es?</div><div class="menu-item-desc">Definición</div></div></a>
+                <a href="#estrategias" class="menu-item"><div class="menu-item-image"><i class="fas fa-tasks"></i></div><div class="menu-item-content"><div class="menu-item-title">Estrategias</div><div class="menu-item-desc">Enfoques principales</div></div></a>
+                <a href="#ejemplos" class="menu-item"><div class="menu-item-image"><i class="fas fa-globe"></i></div><div class="menu-item-content"><div class="menu-item-title">Ejemplos mundiales</div><div class="menu-item-desc">Casos exitosos</div></div></a>
+                <a href="#grafica" class="menu-item"><div class="menu-item-image"><i class="fas fa-chart-line"></i></div><div class="menu-item-content"><div class="menu-item-title">Inversión global</div><div class="menu-item-desc">Datos en gráfica</div></div></a>
+                <a href="#panama" class="menu-item"><div class="menu-item-image"><i class="fas fa-map-marker-alt"></i></div><div class="menu-item-content"><div class="menu-item-title">En Panamá</div><div class="menu-item-desc">Iniciativas locales</div></div></a>
+                <a href="#financiamiento" class="menu-item"><div class="menu-item-image"><i class="fas fa-coins"></i></div><div class="menu-item-content"><div class="menu-item-title">Financiamiento</div><div class="menu-item-desc">Fondos disponibles</div></div></a>
+                <a href="#proyectos" class="menu-item"><div class="menu-item-image"><i class="fas fa-hard-hat"></i></div><div class="menu-item-content"><div class="menu-item-title">Proyectos</div><div class="menu-item-desc">Destacados</div></div></a>
+                <a href="#recursos" class="menu-item"><div class="menu-item-image"><i class="fas fa-book"></i></div><div class="menu-item-content"><div class="menu-item-title">Recursos</div><div class="menu-item-desc">Documentos y guías</div></div></a>
+            </div>
+        </aside>
+
+        <main class="estrategia-content">
+            <div class="container-content">
+                <!-- Sección 1: Definición -->
+                <div id="definicion" class="content-section">
+                    <h1 class="page-title">Adaptación <span class="highlight">al Cambio Climático</span></h1>
+                    <p class="lead-text">La adaptación consiste en ajustar nuestros sistemas naturales o humanos en respuesta a los efectos reales o esperados del clima, para moderar los daños o aprovechar las oportunidades.</p>
+                    <div class="info-card">
+                        <h2><i class="fas fa-lightbulb"></i> ¿Por qué es necesaria?</h2>
+                        <p>Aunque redujéramos drásticamente las emisiones hoy, el clima ya ha cambiado y seguirá cambiando durante décadas. La adaptación nos permite prepararnos para esos cambios inevitables y reducir la vulnerabilidad de las comunidades y ecosistemas.</p>
+                    </div>
+                    <div class="img-placeholder">
+                        <img src="https://images.unsplash.com/photo-1531834685032-34b1d8a3c7b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Infraestructura verde: techos verdes en una ciudad">
+                        <div class="img-caption"><i class="fas fa-camera"></i> Fuente: Unsplash / Infraestructura verde en ciudades</div>
+                    </div>
+                </div>
+
+                <!-- Sección 2: Estrategias -->
+                <div id="estrategias" class="content-section">
+                    <h2 class="section-title">Estrategias de Adaptación</h2>
+                    <div class="cards-grid">
+                        <div class="estrategia-card">
+                            <i class="fas fa-water"></i>
+                            <h3>Gestión de recursos hídricos</h3>
+                            <p>Cosecha de agua lluvia, reúso de aguas grises, protección de cuencas.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <i class="fas fa-tree"></i>
+                            <h3>Infraestructura verde</h3>
+                            <p>Techos verdes, parques inundables, corredores biológicos.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <i class="fas fa-tractor"></i>
+                            <h3>Agricultura resiliente</h3>
+                            <p>Cultivos tolerantes a sequía, agroforestería, diversificación.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <h3>Protección costera</h3>
+                            <p>Restauración de manglares, barreras naturales, reubicación planificada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 3: Ejemplos mundiales -->
+                <div id="ejemplos" class="content-section">
+                    <h2 class="section-title">Ejemplos de Adaptación en el Mundo</h2>
+                    <div class="cards-grid">
+                        <div class="estrategia-card">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Países Bajos: diques móviles" style="width:100%; border-radius:12px; margin-bottom:15px;">
+                            <h3>Países Bajos</h3>
+                            <p>Diques móviles, ciudades flotantes, y espacios para el río.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Manglares en Vietnam" style="width:100%; border-radius:12px; margin-bottom:15px;">
+                            <h3>Vietnam</h3>
+                            <p>Restauración de manglares para protección costera.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <img src="https://images.unsplash.com/photo-1464226184884-fa7b86b9f8a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cultivos resistentes en África" style="width:100%; border-radius:12px; margin-bottom:15px;">
+                            <h3>África subsahariana</h3>
+                            <p>Cultivos tolerantes a sequía y sistemas de alerta temprana.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 4: Gráfica de inversión global (reducida) -->
+                <div id="grafica" class="content-section">
+                    <h2 class="section-title">Inversión Global en Adaptación</h2>
+                    <p style="margin-bottom:20px;">Fondos destinados a proyectos de adaptación (miles de millones USD).</p>
+                    <div class="chart-container">
+                        <canvas id="graficaAdaptacion"></canvas>
+                        <div class="chart-source"><i class="fas fa-database"></i> Fuente: Adaptation Gap Report 2024, UNEP</div>
+                    </div>
+                </div>
+
+                <!-- Sección 5: Adaptación en Panamá -->
+                <div id="panama" class="content-section">
+                    <h2 class="section-title">Adaptación en Panamá</h2>
+                    <ul class="clima-list">
+                        <li><i class="fas fa-check-circle"></i> <strong>Comarca Guna Yala:</strong> Proyecto de reubicación de comunidades isleñas ante el aumento del nivel del mar.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Arco Seco:</strong> Sistemas de captación de agua y cultivos resistentes a sequías.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Ciudad de Panamá:</strong> Plan de drenaje pluvial y techos verdes.</li>
+                    </ul>
+                    <div class="img-placeholder">
+                        <img src="https://images.unsplash.com/photo-1564415317842-2d42e0a82a5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Cultivos en Panamá">
+                        <div class="img-caption"><i class="fas fa-camera"></i> Fuente: Unsplash / Campo en Panamá</div>
+                    </div>
+                </div>
+
+                <!-- Sección 6: Financiamiento -->
+                <div id="financiamiento" class="content-section">
+                    <h2 class="section-title">Financiamiento para Adaptación</h2>
+                    <ul class="clima-list">
+                        <li><i class="fas fa-university"></i> <strong>Fondo Verde del Clima:</strong> USD 10,000 millones aprobados para adaptación.</li>
+                        <li><i class="fas fa-globe"></i> <strong>GEF (Fondo para el Medio Ambiente Mundial):</strong> Proyectos en más de 140 países.</li>
+                        <li><i class="fas fa-hand-holding-heart"></i> <strong>Adaptation Fund:</strong> Financia proyectos locales con participación comunitaria.</li>
+                    </ul>
+                </div>
+
+                <!-- Sección 7: Proyectos destacados -->
+                <div id="proyectos" class="content-section">
+                    <h2 class="section-title">Proyectos Destacados</h2>
+                    <div class="cards-grid">
+                        <div class="estrategia-card">
+                            <h3>Building with Nature (Indonesia)</h3>
+                            <p>Restauración de manglares y construcción de barreras naturales.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <h3>Adaptación basada en ecosistemas (Perú)</h3>
+                            <p>Conservación de bofedales para regular el agua.</p>
+                        </div>
+                        <div class="estrategia-card">
+                            <h3>Techos verdes en Singapur</h3>
+                            <p>Política nacional de infraestructura verde urbana.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección 8: Recursos -->
+                <div id="recursos" class="content-section">
+                    <h2 class="section-title">Recursos y Documentos</h2>
+                    <div class="recursos-grid">
+                        <a href="#" class="recurso-item"><i class="fas fa-file-pdf"></i> Plan Nacional de Adaptación (MiAmbiente Panamá)</a>
+                        <a href="#" class="recurso-item"><i class="fas fa-file-pdf"></i> Guía de infraestructura verde para municipios</a>
+                        <a href="#" class="recurso-item"><i class="fas fa-link"></i> Herramienta de evaluación de vulnerabilidad costera</a>
+                        <a href="#" class="recurso-item"><i class="fas fa-file-pdf"></i> IPCC AR6: Capítulo de adaptación</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-quote"><i class="fas fa-quote-left"></i> KUNAP: conocimiento para la acción. <i class="fas fa-quote-right"></i></p>
+            <div class="footer-copy">
+                <p>© 2026 KUNAP - Panamá</p>
+                <p class="earth-message"><i class="fas fa-heart"></i> Cuidemos nuestro hogar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JS/MENU.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gráfica de adaptación
+            const canvas = document.getElementById('graficaAdaptacion');
+            if (canvas) {
+                new Chart(canvas, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2015', '2017', '2019', '2021', '2023'],
+                        datasets: [{
+                            label: 'Inversión (miles de millones USD)',
+                            data: [22, 25, 30, 35, 42],
+                            backgroundColor: 'rgba(46, 204, 113, 0.6)',
+                            borderColor: '#2ecc71',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { backgroundColor: '#1e293b' }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // SCROLL SPY
+            const sections = document.querySelectorAll('.content-section');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            function updateActiveMenuItem() {
+                let current = '';
+                const scrollPos = window.scrollY + 150; // offset por header
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                menuItems.forEach(item => {
+                    item.classList.remove('active');
+                    const href = item.getAttribute('href');
+                    if (href && href.substring(1) === current) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveMenuItem);
+            window.addEventListener('resize', updateActiveMenuItem);
+            updateActiveMenuItem();
+
+            // Desplazamiento suave al hacer clic en el menú
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="JS/animaciones.js"></script>
+    <script src="JS/tooltips.js"></script>
+</body>
+</html>

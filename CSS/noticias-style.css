@@ -1,0 +1,60 @@
+/* Noticias page - centrar hero (título, buscador, filtros) */
+.noticias-hero {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 60px 20px;
+}
+
+.noticias-hero-content {
+	max-width: 1100px;
+	width: 100%;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 20px;
+	padding: 0 16px;
+	box-sizing: border-box;
+}
+
+.noticias-title { justify-content: center; }
+
+/* Asegurar que el buscador quede centrado y amplio */
+.noticias-hero-content .search-container {
+	margin: 0 auto;
+	width: 100%;
+	max-width: 760px; /* controla largo visible */
+}
+
+/* Centrar los filtros/pills dentro del hero si existen */
+.noticias-hero-content .filters-container,
+.noticias-hero-content .filters-grid,
+.noticias-hero-content .filters {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 8px;
+}
+
+/* Asegurar que los botones/píldoras tengan tamaño consistente */
+.noticias-hero-content .filter-pill,
+.noticias-hero-content .noticia-filter,
+.noticias-hero-content .filter-button {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+	.noticias-hero {
+		padding: 36px 12px;
+	}
+	.noticias-hero-content .search-container { max-width: 100%; }
+}
+

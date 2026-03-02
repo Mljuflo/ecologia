@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué es el Cambio Climático? - KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/clima-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos para comportamiento de pestañas (Tabs) */
+        .content-section {
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.5s ease;
+        }
+        .content-section.active {
+            display: block; /* Mostrar solo el activo */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-divider { display: none; } /* Ocultar divisores */
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="IMG/KUNAP-LOGO.png" alt="KUNAP logo" class="header-logo">
+        </div>
+
+        <nav class="top-nav">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="clima.html" class="nav-link active">Cambio Climático</a></li>
+                
+                <li class="nav-item-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Estrategias<i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="adaptacion.html"><i class="fas fa-arrows-alt-h"></i> Adaptación</a></li>
+                        <li><a href="resiliencia.html"><i class="fas fa-shield-alt"></i> Resiliencia</a></li>
+                        <li><a href="mitigacion.html"><i class="fas fa-leaf"></i> Mitigación</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="vulnerabilidad.html" class="nav-link">Vulnerabilidad</a></li>
+                <li><a href="Noticias.html" class="nav-link">Noticias</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn-community" onclick="window.location.href='foro.html'">
+                <i class="fas fa-users"></i>
+                <span>Comunidad</span>
+            </button>
+            <button class="btn-share">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button class="btn-highlight" onclick="window.location.href='registro.html'">
+                <i class="fas fa-user-plus"></i>
+                <span>Registrarse</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <!-- MENÚ LATERAL GUÍA CON IMÁGENES -->
+        <aside class="side-guide-menu">
+            <div class="menu-header">
+                <h3><i class="fas fa-map-signs"></i> Guía del contenido</h3>
+                <p>Navega por las secciones principales</p>
+            </div>
+            
+            <div class="menu-items">
+                <a href="#definicion" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-earth-americas"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">¿Qué es?</div>
+                        <div class="menu-item-desc">Definición y concepto básico</div>
+                    </div>
+                </a>
+                
+                <a href="#efecto-invernadero" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Efecto invernadero</div>
+                        <div class="menu-item-desc">Causas y gases responsables</div>
+                    </div>
+                </a>
+                
+                <a href="#impactos-globales" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Impactos globales</div>
+                        <div class="menu-item-desc">Ambiental, social y económico</div>
+                    </div>
+                </a>
+                
+                <a href="#panama-definicion" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Panamá</div>
+                        <div class="menu-item-desc">Situación en el país</div>
+                    </div>
+                </a>
+                
+                <a href="#panama-impactos" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Impactos en Panamá</div>
+                        <div class="menu-item-desc">Ambiental, social y económico</div>
+                    </div>
+                </a>
+                
+                <a href="#datos-clave" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Datos clave</div>
+                        <div class="menu-item-desc">Estadísticas y emisores</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="clima-content">
+            <div class="container-content">
+                
+                <!-- ===========================================
+                     SECCIÓN 1: DEFINICIÓN GLOBAL
+                     =========================================== -->
+                <div id="definicion" class="content-section active">
+                <h1 class="clima-title">
+                    ¿Qué es el <span class="highlight">cambio climático</span>?
+                </h1>
+                
+                <p class="clima-lead">
+                    El cambio climático se refiere a las variaciones a largo plazo de las temperaturas y los patrones climáticos. 
+                    Estas variaciones pueden ser naturales, pero desde el siglo XIX, las actividades humanas han sido el principal motor del cambio climático, 
+                    principalmente debido a la quema de combustibles fósiles (como el carbón, el petróleo y el gas), que genera gases que atrapan el calor.
+                </p>
+                
+                <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                <div class="img-placeholder" style="height: auto; background: transparent; border: none; padding: 0;">
+                    <img src="https://resizer.iproimg.com/unsafe/1280x720/filters:format(webp)/https://economiasustentable.com/wp-content/uploads/2023/09/Efectos.jpeg" alt="Visualización del calentamiento global" style="width: 100%; max-height: 470px; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <div class="img-caption">
+                        <i class="fas fa-camera"></i> Fuente: Fuente: Economía Sustentable, 2023
+                    </div>
+                </div>
+                 <!-- LLAMADO FINAL -->
+                <div class="clima-quote" style="margin-top: 60px;">
+                    <i class="fas fa-quote-left"></i>
+                    El cambio climático es el desafío definitorio de nuestra generación. Comprenderlo es el primer paso para actuar.
+                    <div style="margin-top: 15px; font-size: 0.9rem;">
+                        — KUNAP: Conocimiento para la acción
+                    </div>
+                </div>
+                </div>
+                
+                <!-- ===========================================
+                     SECCIÓN 2: EFECTO INVERNADERO (CAUSAS) - CORREGIDA
+                     =========================================== -->
+                <div id="efecto-invernadero" class="content-section">
+                <div class="section-divider"></div>
+                
+                <h2 class="section-title">El efecto invernadero: ¿cómo funciona?</h2>
+                <p class="clima-lead">
+                    El efecto invernadero <B>es un proceso natural que permite que la Tierra mantenga una temperatura adecuada para la vida</B>, ya que algunos gases de la atmósfera, como el dióxido de carbono y el metano, atrapan parte del calor del sol e impiden que se escape completamente al espacio. El problema surge cuando las actividades humanas, como la quema de combustibles fósiles y la deforestación, aumentan la cantidad de estos gases, provocando que se retenga más calor del necesario y que el planeta se caliente más de lo normal.
+                </p>
+                
+                <div class="clima-card">
+                    <h2><i class="fas fa-industry"></i> ¿Somos responsables?</h2>
+                    
+                    <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px; text-align: justify;">
+                            <p>
+                            Sí, somos responsables del aumento del efecto invernadero, porque nuestras actividades han provocado que se acumule más calor del necesario en la atmósfera.
+                            Es importante recordar que <strong>el efecto invernadero es un proceso natural necesario para la vida</strong>,
+                            pero su intensificación es lo que está acelerando el cambio climático.
+                            <p>
+                                Los principales gases de efecto invernadero son el <span class="highlight">dióxido de carbono (CO₂)</span> y el <span class="highlight">metano (CH₄)</span>. 
+                                Provienen del uso de gasolina para el transporte, del carbón para la generación de electricidad, de la deforestación, 
+                                y de las actividades agrícolas e industriales.
+                            </p>
+                        </div>
+
+                        <div style="flex: 1; min-width: 300px;">
+                            <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                            <img src="https://www.greenpeace.org/static/planet4-chile-stateless/2019/01/eaa02fde-emisiones-de-co2.jpg" alt="Efecto Invernadero" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                    
+                    <p style="width: 100%; margin-top: 30px; padding: 20px; background-color: rgba(26, 127, 92, 0.08); border-radius: 15px; border-left: 5px solid #1a7f5c; font-size: 1.05rem;">
+                        <strong>Dato clave:</strong> La concentración de CO₂ en la atmósfera es actualmente más alta que en cualquier momento de los últimos 2 millones de años.
+                    </p>
+                </div>
+                
+                
+                <!-- ===========================================
+                     NUEVA SECCIÓN: GRÁFICAS DE CO2 (NASA)
+                     =========================================== -->
+                <div style="margin: 50px 0; background: #f9fafc; padding: 35px; border-radius: 30px; border: 1px solid #e2e8f0;">
+                    <h3 style="font-size: 1.6rem; font-weight: 700; color: var(--dark-gray); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-chart-line" style="color: #e53e3e;"></i> 
+                        El aumento del CO₂ en la atmósfera
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px;">
+                        <!-- Texto explicativo basado en NASA -->
+                        <div style="background: #ffffff; border-radius: 24px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.02); border: 1px solid #edf2f7;">
+                            <p style="color: var(--medium-gray); line-height: 1.7; margin-bottom: 15px;">
+                                <strong style="color: #e53e3e;">El gráfico</strong> muestra los niveles de CO₂ atmosférico medidos en el Observatorio de Mauna Loa, Hawái, en los últimos años, sin cambios estacionales naturales.
+                            </p>
+                            <div style="margin-top: 20px; font-size: 0.85rem; color: #718096; padding-top: 15px; border-top: 1px dashed #e2e8f0;">
+                                <i class="fas fa-info-circle" style="color: #4299e1;"></i> 
+                                Desde el siglo XVIII, las actividades humanas han aumentado el CO₂ atmosférico en un 50%. Fuente: 
+                                <a href="https://ciencia.nasa.gov/cambio-climatico/dioxido-de-carbono/" target="_blank" style="color: #4299e1; text-decoration: none; font-weight: 500;">NASA Ciencia</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Badge con dato clave -->
+                        <div style="background: linear-gradient(135deg, #1f2f48, #17284f); border-radius: 24px; padding: 25px; color: white; display: flex; flex-direction: column; justify-content: center;">
+                            <span style="font-size: 2.5rem; font-weight: 800; color: #e53e3e; display: block; margin-bottom: 10px;">+50%</span>
+                            <span style="font-size: 1.1rem; font-weight: 500; margin-bottom: 15px;">Aumento del CO₂ desde la era industrial</span>
+                            <p style="opacity: 0.8; line-height: 1.6; font-size: 0.95rem;">
+                                Esto es mayor que lo que sucedió naturalmente al final de la última glaciación hace 20.000 años.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- ESPACIO PARA TU GRÁFICA EXTERNA -->
+                    <div style="background: #ffffff; border-radius: 24px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); margin-top: 20px;">
+                        <h4 style="font-size: 1.2rem; font-weight: 600; color: var(--dark-gray); margin-bottom: 15px; padding-left: 5px;">
+                            <i class="fas fa-microscope" style="color: #e53e3e; margin-right: 10px;"></i>
+                            Mediciones directas: 1958 – actualidad
+                        </h4>
+                        <!-- IFRAME PARA TU GRÁFICA -->
+                        <iframe src="co2-grafica.html" style="width: 100%; height: 450px; border: none; border-radius: 16px; background: #ffffff;"></iframe>
+                        <div style="margin-top: 15px; font-size: 0.85rem; color: #718096; text-align: right;">
+                            <i class="fas fa-database"></i> Datos: NOAA – Observatorio Mauna Loa
+                        </div>
+                    </div>
+
+                    <!-- CITA DESTACADA DE LA ONU -->
+                <div class="clima-quote">
+                    <i class="fas fa-quote-left"></i>
+                    La temperatura media de la Tierra es ahora <strong>1,1 °C más elevada</strong> que a finales del siglo XIX (1880-1900). 
+                    La última década (2011-2020) fue la más cálida registrada en los últimos 100.000 años.
+                    <div style="margin-top: 15px; font-size: 0.9rem; color: #718096;">
+                        — Naciones Unidas, Informe sobre el Estado del Clima 2024
+                    </div>
+                </div>
+
+                </div>
+                </div>
+                
+                <!-- ===========================================
+                     SECCIÓN 3: IMPACTOS GLOBALES
+                     =========================================== -->
+                <div id="impactos-globales" class="content-section">
+                <div class="section-divider"></div>
+                
+                <h2 class="section-title">Impactos del cambio climático</h2>
+                <p style="font-size: 1.2rem; color: var(--medium-gray); margin-bottom: 30px;">
+                    El aumento de la temperatura global desencadena una reacción en cadena que afecta todos los aspectos de la vida en la Tierra.
+                </p>
+                
+                <!-- IMPACTO AMBIENTAL GLOBAL -->
+                <div class="impacto-seccion impacto-ambiental">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Ambiental <span>Global</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-temperature-high"></i> Aumento de temperaturas</h4>
+                            <p>Sequías más intensas, incendios forestales graves y olas de calor extremas que baten récords año tras año.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-water"></i> Océanos</h4>
+                            <p>Calentamiento y acidificación, destrucción de arrecifes de coral (blanqueamiento masivo) y alteración de ecosistemas marinos.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-mountain"></i> Criosfera</h4>
+                            <p>Deshielo acelerado de glaciares y casquetes polares, aumento del nivel del mar (3.3 mm/año) y pérdida de albedo.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-paw"></i> Biodiversidad</h4>
+                            <p>Pérdida de hábitats y extinción de especies que no pueden adaptarse al ritmo acelerado del cambio climático.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-cloud-rain"></i> Eventos extremos</h4>
+                            <p>Huracanes más intensos (categoría 4 y 5), inundaciones devastadoras y tormentas con mayor poder destructivo.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://lahora.gt/wp-content/uploads/sites/5/2024/02/AFP__20240204__34HL7VN__v2__Preview__TopshotChileFireWildfires.jpg" alt="Impacto Ambiental Global" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: Los bomberos trabajan en el Jardín Botánico después de un incendio forestal en Viña del Mar, Chile, el 4 de febrero de 2024. Los chilenos temían el domingo un aumento en el número de muertos por los incendios forestales que azotan el país sudamericano y que ya han matado al menos a 51 personas, dejando cadáveres en la calle y casas destripadas.]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Foto de Javier TORRES/AFP
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IMPACTO SOCIAL GLOBAL -->
+                <div class="impacto-seccion impacto-social">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Social <span>Global</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-house-damage"></i> Desplazamiento forzado</h4>
+                            <p>Comunidades costeras e insulares obligadas a reubicarse. Se estiman 200 millones de "refugiados climáticos" para 2050.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-heartbeat"></i> Salud pública</h4>
+                            <p>Propagación de enfermedades transmitidas por vectores (dengue, malaria, zika) hacia nuevas regiones antes templadas.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-hand-holding-water"></i> Escasez de agua</h4>
+                            <p>Estrés hídrico para 2,000 millones de personas por sequías prolongadas y deshielo de glaciares que alimentan ríos.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-grain"></i> Seguridad alimentaria</h4>
+                            <p>Pérdida de cosechas por sequías e inundaciones, encarecimiento de alimentos básicos y desnutrición.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-people-arrows"></i> Conflictos</h4>
+                            <p>Tensiones geopolíticas por recursos naturales cada vez más escasos (agua, tierra cultivable, energía).</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://www.prensalibre.com/wp-content/uploads/2024/06/inundaciones-suroeste-de-Guatemala.jpeg" alt="Impacto Ambiental Global" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: Las fuertes lluvias también han provocado desbordamientos e inundaciones en la región suroeste de Guatemala, causando daños y desplazando a cientos de familias vulnerables.]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Foto Prensa Libre: Conred
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IMPACTO ECONÓMICO GLOBAL -->
+                <div class="impacto-seccion impacto-economico">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Económico <span>Global</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-tractor"></i> Agricultura</h4>
+                            <p>Pérdidas millonarias en cultivos y ganadería por condiciones climáticas extremas, plagas emergentes y estrés térmico.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-building"></i> Infraestructura</h4>
+                            <p>Daños en carreteras, puertos, redes eléctricas y viviendas por tormentas e inundaciones. Costos de reparación billonarios.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-ship"></i> Comercio global</h4>
+                            <p>Interrupciones en rutas de navegación (canales, ríos) y cadenas de suministro por eventos climáticos extremos.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-umbrella-beach"></i> Turismo</h4>
+                            <p>Pérdida de atractivos naturales (playas por erosión, nieve por deshielo, arrecifes blanqueados) que sostienen economías locales.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-bolt"></i> Energía</h4>
+                            <p>Mayor demanda energética por olas de calor y menor capacidad de generación hidroeléctrica por sequías prolongadas.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://economiasustentable.com/wp-content/uploads/2023/01/sequia-argentina.jpeg" alt="Impacto Ambiental Global" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: La sequía en Argentina ha provocado una pérdida del 30% en la producción agrícola, afectando a miles de familias rurales.]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Fuente: Economía Sustentable, 2026
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+                
+                <!-- ===========================================
+                     SECCIÓN 4: DEFINICIÓN ESPECÍFICA PARA PANAMÁ
+                     =========================================== -->
+                <div id="panama-definicion" class="content-section">
+                <div class="section-divider"></div>
+                
+                <h1 class="clima-title">
+                    El cambio climático <span class="highlight">en Panamá</span>
+                </h1>
+                
+                <p class="clima-lead">
+                    Panamá es uno de los pocos países del mundo clasificados como <strong>carbono negativo</strong>, 
+                    lo que significa que absorbe más dióxido de carbono del que emite gracias a sus vastos bosques tropicales. 
+                    Sin embargo, su posición geográfica como istmo estrecho entre dos océanos y su condición de país 
+                    con una alta densidad de especies endémicas lo hacen extremadamente vulnerable a los efectos del cambio climático.
+                </p>
+                
+                <p style="font-size: 1.1rem; color: var(--medium-gray); margin-top: -20px; margin-bottom: 30px;">
+                    A pesar de contribuir mínimamente a las emisiones globales, Panamá enfrenta graves consecuencias que ya están transformando 
+                    su territorio, su economía y la vida de sus habitantes.
+                </p>
+                
+                <div style="margin-top: 40px; margin-bottom: 40px;">
+                    <h2 class="section-title" style="text-align: left; font-size: 2rem; margin-bottom: 20px;">
+                        Mapa de <span class="highlight">Condiciones Climáticas</span> en Tiempo Real
+                    </h2>
+                    <div class="map-container" style="background: #f8fafc; border-radius: 20px; padding: 25px; border: 1px solid #e2e8f0;">
+                        <div class="map-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;">
+                            <h3 style="display: flex; align-items: center; gap: 10px; color: var(--dark-gray, #1a202c); margin: 0; font-size: 1.4rem;"><i class="fas fa-map-marked-alt"></i> Clima en tiempo real para Panamá</h3>
+                            <span class="map-badge" style="background: #e6f4ff; color: #0c5a9e; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px;"><i class="fas fa-satellite-dish"></i> Datos actualizados</span>
+                        </div>
+                <!-- NOTA EXPLICATIVA -->
+                <div style="background: #f1f5f9; border-left: 5px solid #e53e3e; padding: 25px; border-radius: 20px; margin: 40px 0;">
+                    <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+                        <i class="fas fa-info-circle" style="font-size: 2rem; color: #e53e3e;"></i>
+                        <div>
+                            <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--dark-gray);">Sobre este mapa</h4>
+                            <p style="color: var(--medium-gray); line-height: 1.7;">
+                                El mapa interactivo muestra las condiciones climáticas actuales en Panamá y la región. Puedes:
+                            </p>
+                            <ul style="margin-top: 10px; padding-left: 20px; color: var(--medium-gray);">
+                                <li><i class="fas fa-hand-pointer" style="color: #e53e3e; margin-right: 8px;"></i> Mover el mapa con el mouse</li>
+                                <li><i class="fas fa-search-plus" style="color: #e53e3e; margin-right: 8px;"></i> Hacer zoom para ver detalles locales</li>
+                                <li><i class="fas fa-layer-group" style="color: #e53e3e; margin-right: 8px;"></i> Cambiar entre capas (viento, lluvia, nubes, presión)</li>
+                                <li><i class="fas fa-clock" style="color: #e53e3e; margin-right: 8px;"></i> Ver el pronóstico para los próximos días</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                        <div class="windy-map-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                            <iframe 
+                                loading="lazy"
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                                src="https://embed.windy.com/embed2.html?lat=8.538&lon=-80.782&detailLat=8.538&detailLon=-80.782&width=650&height=450&zoom=7&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1"
+                                frameborder="0">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                
+                <!-- ===========================================
+                     SECCIÓN 5: IMPACTOS EN PANAMÁ
+                     =========================================== -->
+                <div id="panama-impactos" class="content-section">
+                <div style="margin-top: 60px;"></div>
+                
+                <!-- IMPACTO AMBIENTAL EN PANAMÁ -->
+                <div class="impacto-seccion impacto-ambiental">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Ambiental <span>Panamá</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-temperature-high"></i> Variabilidad climática</h4>
+                            <p>Alteración de las temporadas seca y lluviosa, fenómenos de El Niño más intensos y prolongados que afectan los ciclos naturales.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-frog"></i> Ecosistemas</h4>
+                            <p>Estrés hídrico en bosques tropicales y blanqueamiento de corales en las costas del Caribe y Pacífico, perdiendo biodiversidad única.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-droplet"></i> Recursos hídricos</h4>
+                            <p>Disminución del caudal de ríos y afectación de cuencas hidrográficas clave que abastecen a la población y al Canal.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-fish"></i> Biodiversidad marina</h4>
+                            <p>Pérdida de hábitats críticos para especies comerciales y endémicas, alterando cadenas alimenticias enteras.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://www.panamaamerica.com.pa/sites/default/files/imagenes/2024/01/09/rios_lossantos.jpg" alt="Disminucion del caudal del rio" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: Los rios en la región de Azuero han empezado a disminuir drásticamente su caudal, situación que preocupa a ganaderos y productores de la región. ]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Foto / Thays Domínguez - Panamá América
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                
+                <!-- IMPACTO ECONÓMICO EN PANAMÁ -->
+                <div class="impacto-seccion impacto-economico">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Económico <span>Panamá</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-ship"></i> Canal de Panamá</h4>
+                            <p>Las sequías prolongadas reducen los niveles de agua en los lagos Gatún y Alajuela, obligando a reducir el calado de los buques y los tránsitos diarios, afectando el comercio mundial y los ingresos nacionales.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-tractor"></i> Sector agropecuario</h4>
+                            <p>Pérdidas significativas en el "Arco Seco" (provincias de Los Santos, Herrera, Coclé) por falta de agua, afectando la producción de ganado y cultivos básicos como maíz y arroz.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-fish"></i> Pesca</h4>
+                            <p>Disminución de poblaciones de peces por calentamiento de océanos y cambios en corrientes marinas, afectando medios de vida costeros.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-tree"></i> Turismo ecológico</h4>
+                            <p>Afectación de atractivos naturales como playas (por erosión), islas (por aumento del nivel del mar) y áreas protegidas.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://pancanal.com/wp-content/uploads/2026/01/Web_nivelGatun-enero.jpg" alt="Disminucion del caudal del rio" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: El nivel del lago Gatún, que alimenta el Canal de Panamá, ha alcanzado su punto más bajo en 50 años debido a la sequía prolongada. Esto ha obligado a las autoridades a reducir el calado permitido para los buques que transitan por la vía interoceánica, afectando el comercio global y los ingresos del país.]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Foto / Autoridad del Canal de Panamá
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IMPACTO SOCIAL EN PANAMÁ -->
+                <div class="impacto-seccion impacto-social">
+                    <div class="impacto-header">
+                        <div class="impacto-icono">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="impacto-titulo">
+                            Impacto Social <span>Panamá</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impacto-grid">
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-water"></i> Pérdida de territorio</h4>
+                            <p>El aumento del nivel del mar está sumergiendo islas. Comunidades de Guna Yala (como Cartí Sugdub) ya enfrentan desplazamiento hacia tierra firme, perdiendo su hogar ancestral.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-faucet"></i> Estrés hídrico</h4>
+                            <p>Disminución del nivel de lagos y ríos compromete el suministro de agua potable para las ciudades de Panamá, Colón y otras poblaciones.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-heartbeat"></i> Salud</h4>
+                            <p>Mayor incidencia de enfermedades tropicales (dengue, malaria) por expansión de vectores a nuevas áreas antes no afectadas.</p>
+                        </div>
+                        <div class="impacto-item">
+                            <h4><i class="fas fa-school"></i> Comunidades indígenas</h4>
+                            <p>Afectación directa en territorios ancestrales y formas de vida tradicionales de pueblos Ngäbe, Buglé, Guna y Emberá.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <!-- AQUÍ PEGAS EL LINK DE TU IMAGEN EN EL SRC -->
+                        <img src="https://www.undp.org/sites/g/files/zskgke326/files/migration/pa/undp-pa-gunayala-miambiente.JPG" alt="Disminucion del caudal del rio" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 375px">
+                        <div style="margin-top: 8px; font-size: 0.85rem; font-style: italic; color: #777;">
+                            [Contexto: La comunidad de Cartí Sugdub, en Guna Yala, es una de las más afectadas por el aumento del nivel del mar. Sus habitantes enfrentan la pérdida de sus hogares y su cultura ancestral, y se están reubicando en tierra firme con el apoyo del gobierno y organizaciones internacionales.]
+                        </div>
+                        <div class="img-caption" style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                            <i class="fas fa-camera"></i> Foto / Ministerio de Ambiente de Panamá - UNDP Panamá
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                
+              <!-- ===========================================
+     SECCIÓN 6: DATOS CLAVE Y ESTADÍSTICAS
+     =========================================== -->
+<div id="datos-clave" class="content-section">
+    <div class="section-divider"></div>
+    
+    <h2 class="section-title">Datos clave del cambio climático</h2>
+    
+    <div class="clima-stats-grid">
+        <div class="clima-stat-item">
+            <span class="clima-stat-number">75%</span>
+            <span class="clima-stat-label">DE EMISIONES MUNDIALES</span>
+            <p>de las emisiones globales de gases de efecto invernadero provienen de la quema de combustibles fósiles (carbón, petróleo y gas).</p>
+        </div>
+        
+        <div class="clima-stat-item">
+            <span class="clima-stat-number">1.1°C</span>
+            <span class="clima-stat-label">AUMENTO GLOBAL</span>
+            <p>es el calentamiento registrado desde la era preindustrial. El límite seguro acordado es 1.5°C, pero vamos rumbo a 2.8°C para 2100.</p>
+        </div>
+        
+        <div class="clima-stat-item">
+            <span class="clima-stat-number">3mm</span>
+            <span class="clima-stat-label">SUBIDA DEL MAR/AÑO</span>
+            <p>el nivel del mar ha aumentado más rápido en los últimos 100 años que en los 3,000 años anteriores, amenazando a 900 millones de personas.</p>
+        </div>
+    </div>
+    
+    <div class="clima-card">
+        <h3 style="font-size: 1.8rem; margin-bottom: 20px;"><i class="fas fa-chart-pie"></i> Principales emisores mundiales (2024)</h3>
+        <div class="clima-emisores">
+            <span class="clima-emisor-tag">China (29.2%)</span>
+            <span class="clima-emisor-tag">EE.UU. (11.1%)</span>
+            <span class="clima-emisor-tag">India (8.2%)</span>
+            <span class="clima-emisor-tag">Unión Europea (5.9%)</span>
+            <span class="clima-emisor-tag">Rusia (4.8%)</span>
+            <span class="clima-emisor-tag">Indonesia (2.5%)</span>
+            <span class="clima-emisor-tag">Brasil (2.4%)</span>
+            <span class="clima-emisor-tag">Japón (2.0%)</span>
+        <p style="margin-top: 25px; color: var(--medium-gray);">
+            Estos 8 países/regiones generan más del 70% de las emisiones mundiales de GEI. 
+            <strong>Panamá, en contraste, es carbono negativo</strong>, absorbiendo más carbono del que emite gracias a sus bosques.
+        </p>
+    </div>
+    
+    <!-- ===========================================
+         GRÁFICA: EMISIONES ANUALES DE CO₂ POR PAÍS
+         =========================================== -->
+    <div style="margin: 40px 0; background: #ffffff; border-radius: 30px; padding: 25px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); border: 1px solid #edf2f7;">
+        
+        <!-- IFRAME DE OUR WORLD IN DATA -->
+        <iframe src="https://ourworldindata.org/grapher/annual-co2-emissions-per-country?tab=chart&year=2024&facet=entity&uniformYAxis=0" 
+                loading="lazy" 
+                style="width: 100%; height: 600px; border: 0px; border-radius: 16px;">
+        </iframe>
+        
+        <!-- PIE DE PÁGINA CON FUENTE -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 15px 20px; background: #f8fafc; border-radius: 16px; border: 1px solid #edf2f7;">
+            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <span style="font-size: 0.9rem; color: #4a5568;">
+                    <i class="fas fa-database" style="color: #e53e3e;"></i> 
+                    <strong>Fuente:</strong> Global Carbon Budget (2025) / Our World in Data
+                </span>
+                <a href="https://ourworldindata.org/co2-and-greenhouse-gas-emissions" target="_blank" style="font-size: 0.9rem; color: #4299e1; text-decoration: none;">
+                    <i class="fas fa-external-link-alt"></i> Más información
+                </a>
+            </div>
+            <div style="font-size: 0.85rem; color: #718096;">
+                <i class="fas fa-creative-commons"></i> CC BY
+            </div>
+        </div>
+
+        <!-- NOTA EXPLICATIVA -->
+        <div style="margin-top: 20px; background: #f1f5f9; border-left: 5px solid #e53e3e; padding: 20px; border-radius: 16px;">
+            <div style="display: flex; gap: 15px; align-items: flex-start;">
+                <i class="fas fa-info-circle" style="font-size: 1.5rem; color: #e53e3e;"></i>
+                <div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px; color: var(--dark-gray);">Gráfica interactiva</h4>
+                    <p style="color: var(--medium-gray); line-height: 1.6; font-size: 0.95rem;">
+                        Utiliza las pestañas superiores (<strong>Tabla, Mapa, Línea, Barra</strong>) para cambiar la visualización. 
+                        Puedes seleccionar países específicos y explorar datos históricos desde 1750.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            
+                
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-message">
+                <p class="footer-quote">
+                    <i class="fas fa-quote-left"></i>
+                    KUNAP es un espacio donde la información, la comunidad y la conciencia se conectan para cuidar la vida.
+                    <i class="fas fa-quote-right"></i>
+                </p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+                <p class="earth-message">
+                    <i class="fas fa-heart"></i> Cuidemos nuestro hogar
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JS/MENU.js"></script>
+    
+    <script>
+        // Script para navegación por pestañas (sin scroll entre secciones)
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            const sections = document.querySelectorAll('.content-section');
+            
+            // Función para cambiar de sección
+            function switchSection(targetId) {
+                // Ocultar todas las secciones
+                sections.forEach(s => s.classList.remove('active'));
+                // Desactivar menú
+                menuItems.forEach(item => item.classList.remove('active'));
+                
+                // Mostrar sección objetivo
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    // Scroll suave al inicio del contenedor de contenido
+                    const container = document.querySelector('.clima-content');
+                    if (container) {
+                        const headerOffset = 100;
+                        const elementPosition = container.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                }
+
+                // Activar menú correspondiente
+                const activeLink = document.querySelector(`.menu-item[href="#${targetId}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+            
+            // Event listeners
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    switchSection(targetId);
+                });
+            });
+            
+            // Inicializar
+            if (window.location.hash) {
+                switchSection(window.location.hash.substring(1));
+            } else {
+                // Activar el primero por defecto
+                if(sections.length > 0) {
+                    switchSection(sections[0].id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

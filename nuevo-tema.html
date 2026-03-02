@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Nuevo Tema - Foro KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* ===========================================
+   KUNAP - Nuevo Tema - Dark Elegant Theme
+   =========================================== */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --bg-deep:      #070d17;
+    --bg-surface:   #0d1626;
+    --bg-card:      #111d30;
+    --bg-elevated:  #162236;
+
+    --blue-primary: #1a73e8;
+    --blue-light:   #4a9af0;
+    --blue-muted:   #1e3a5f;
+    --blue-glow:    rgba(26,115,232,0.22);
+
+    --gold:         #f5a623;
+    --gold-soft:    rgba(245,166,35,0.12);
+    --gold-border:  rgba(245,166,35,0.32);
+
+    --text-primary: #e8f0fe;
+    --text-muted:   #7a9cc0;
+    --text-dim:     #3d5a7a;
+
+    --glass-bg:     rgba(13,22,38,0.7);
+    --glass-border: rgba(255,255,255,0.07);
+    --divider:      rgba(255,255,255,0.055);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+
+    --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.55);
+
+    --font-primary: 'Montserrat', sans-serif;
+    --font-body:    'Poppins', sans-serif;
+    --font-accent:  'Quicksand', sans-serif;
+    --t: 0.25s ease;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Static dark background */
+.planet-background {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 50% at 15% 15%, rgba(26,115,232,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 88% 82%, rgba(10,20,40,0.8) 0%, transparent 55%),
+        linear-gradient(180deg, #070d17 0%, #0a1420 50%, #070d17 100%);
+}
+.pulse-animation,.floating-leaves,.sun-animation,.water-flow { display:none; }
+
+/* CONTAINER */
+.container { position:relative; z-index:1; width:100%; max-width:100%; padding:0 48px; }
+.with-fixed-header { padding-top: 100px; }
+
+/* ── HEADER (estilo index - solo logo) ── */
+.header {
+    position: fixed; top:0; left:0; width:100%; height:100px; z-index:1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: headerSlideDown 0.8s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+@keyframes headerSlideDown {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(0); }
+}
+
+.header-left { display:flex; align-items:center; }
+.header-left a { display:flex; align-items:center; text-decoration:none; }
+
+.header-logo {
+    height: 65px;
+    width: auto;
+    filter:
+        drop-shadow(0 0 10px rgba(138,180,248,0.6))
+        drop-shadow(0 0 20px rgba(59,130,246,0.4))
+        brightness(1.2);
+    transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 10px rgba(138,180,248,0.6))
+            drop-shadow(0 0 20px rgba(59,130,246,0.4))
+            brightness(1.2);
+    }
+    50% {
+        filter:
+            drop-shadow(0 0 15px rgba(138,180,248,0.8))
+            drop-shadow(0 0 30px rgba(59,130,246,0.6))
+            brightness(1.3);
+    }
+}
+
+.header-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter:
+        drop-shadow(0 0 20px rgba(138,180,248,0.8))
+        drop-shadow(0 0 40px rgba(59,130,246,0.6))
+        brightness(1.4);
+}
+
+/* ── HERO ── */
+.nuevo-tema-hero {
+    padding: 52px 0 38px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 44px;
+}
+.nuevo-tema-hero-content { max-width:700px; }
+.hero-back { margin-bottom:22px; }
+
+.back-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--text-dim); text-decoration:none;
+    font-family:var(--font-primary); font-size:11px; font-weight:600;
+    letter-spacing:1px; text-transform:uppercase; transition:color var(--t);
+}
+.back-btn:hover { color:var(--blue-light); }
+.back-btn i { font-size:10px; transition:transform var(--t); }
+.back-btn:hover i { transform:translateX(-3px); }
+
+.nuevo-tema-title {
+    font-family:var(--font-primary);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight:800; color:var(--text-primary);
+    letter-spacing:-1px; line-height:1.1; margin-bottom:10px;
+    display:flex; align-items:center; gap:13px;
+}
+.nuevo-tema-title i { color:var(--blue-primary); font-size:0.75em; }
+
+.nuevo-tema-subtitle {
+    font-family:var(--font-body); font-size:14px; color:var(--text-muted);
+    font-weight:300; margin-bottom:28px; line-height:1.65;
+}
+
+.hero-tips { display:flex; flex-wrap:wrap; gap:9px; }
+.tip {
+    display:flex; align-items:center; gap:7px; padding:6px 13px;
+    border-radius:40px; background:rgba(26,115,232,0.06);
+    border:1px solid rgba(26,115,232,0.13);
+    font-family:var(--font-accent); font-size:12px; color:var(--text-muted); font-weight:500;
+}
+.tip i { color:var(--blue-primary); font-size:10px; }
+
+/* ── FORM SECTION ── */
+.nuevo-tema-container { padding-bottom: 56px; }
+
+.form-section {
+    margin-bottom: 44px; padding:30px;
+    background:var(--bg-card);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+    display:flex; align-items:flex-start; gap:15px;
+    margin-bottom:26px; padding-bottom:18px;
+    border-bottom:1px solid var(--divider);
+}
+.section-number {
+    flex-shrink:0; width:34px; height:34px;
+    background:linear-gradient(135deg, var(--blue-primary), #0d47a1);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-primary); font-size:14px; font-weight:800; color:#fff;
+    box-shadow:0 4px 12px rgba(26,115,232,0.28);
+}
+.section-title h3 {
+    font-family:var(--font-primary); font-size:15px; font-weight:700;
+    color:var(--text-primary); margin-bottom:3px; letter-spacing:-0.3px;
+}
+.section-title h3 i { color:var(--blue-primary); margin-right:6px; }
+.section-title p { font-family:var(--font-body); font-size:12px; color:var(--text-dim); font-weight:300; }
+
+/* ── CATEGORÍAS ── */
+.categorias-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap:10px;
+}
+.categoria-card { cursor:pointer; display:block; }
+.categoria-card input[type="radio"] { display:none; }
+
+.categoria-content {
+    display:flex; align-items:center; gap:13px; padding:14px 16px;
+    background:var(--bg-elevated); border:1px solid var(--glass-border);
+    border-radius:var(--radius-md); transition:all var(--t); position:relative;
+}
+.categoria-content:hover { border-color:rgba(26,115,232,0.28); background:rgba(26,115,232,0.045); }
+.categoria-card input:checked + .categoria-content {
+    border-color:var(--blue-primary);
+    background:rgba(26,115,232,0.1);
+    box-shadow:0 0 0 3px rgba(26,115,232,0.08);
+}
+
+.categoria-icon {
+    width:40px; height:40px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; flex-shrink:0;
+}
+.categoria-icon.clima      { background:rgba(26,115,232,0.13); color:#4a9af0; }
+.categoria-icon.naturaleza { background:rgba(34,197,94,0.1);   color:#4ade80; }
+.categoria-icon.ciclos     { background:rgba(168,85,247,0.1);  color:#c084fc; }
+.categoria-icon.comunidad  { background:rgba(245,166,35,0.1);  color:var(--gold); }
+.categoria-icon.tecnologia { background:rgba(6,182,212,0.1);   color:#22d3ee; }
+.categoria-icon.educacion  { background:rgba(249,115,22,0.1);  color:#fb923c; }
+.categoria-icon.otros      { background:rgba(148,163,184,0.08);color:#94a3b8; }
+
+.categoria-info h4 {
+    font-family:var(--font-primary); font-size:13px; font-weight:600;
+    color:var(--text-primary); margin-bottom:2px; letter-spacing:-0.2px;
+}
+.categoria-info p { font-family:var(--font-body); font-size:11px; color:var(--text-dim); line-height:1.4; }
+
+.categoria-check {
+    margin-left:auto; width:20px; height:20px; border-radius:50%;
+    border:1.5px solid var(--text-dim); display:flex; align-items:center; justify-content:center;
+    font-size:9px; color:transparent; flex-shrink:0; transition:all var(--t);
+}
+.categoria-card input:checked + .categoria-content .categoria-check {
+    background:var(--blue-primary); border-color:var(--blue-primary); color:#fff;
+}
+
+/* ── TÍTULO INPUT ── */
+.form-group { display:flex; flex-direction:column; gap:11px; }
+.input-container { position:relative; }
+
+.titulo-input {
+    width:100%; padding:14px 130px 14px 16px;
+    background:var(--bg-elevated); border:1px solid var(--glass-border);
+    border-radius:var(--radius-md); color:var(--text-primary);
+    font-family:var(--font-primary); font-size:15px; font-weight:500;
+    outline:none; transition:all var(--t); letter-spacing:-0.2px;
+}
+.titulo-input::placeholder { color:var(--text-dim); font-weight:300; font-size:13px; }
+.titulo-input:focus { border-color:var(--blue-primary); background:rgba(26,115,232,0.04); box-shadow:0 0 0 3px rgba(26,115,232,0.09); }
+
+.input-counter {
+    position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    font-family:var(--font-accent); font-size:11px; color:var(--text-dim);
+    pointer-events:none; background:var(--bg-elevated); padding:2px 6px; border-radius:4px;
+}
+.input-hint { display:flex; align-items:center; gap:7px; font-family:var(--font-body); font-size:12px; color:var(--text-dim); }
+.input-hint i { color:var(--blue-primary); font-size:11px; }
+
+/* ── EDITOR ── */
+.editor-container {
+    border:1px solid var(--glass-border); border-radius:var(--radius-md);
+    overflow:hidden; background:var(--bg-elevated); transition:border-color var(--t);
+}
+.editor-container:focus-within { border-color:var(--blue-primary); box-shadow:0 0 0 3px rgba(26,115,232,0.09); }
+
+.editor-toolbar {
+    display:flex; align-items:center; gap:2px; padding:9px 11px;
+    background:rgba(0,0,0,0.2); border-bottom:1px solid var(--divider);
+}
+.toolbar-btn {
+    width:30px; height:30px; background:transparent; border:1px solid transparent;
+    border-radius:7px; color:var(--text-dim); font-size:12px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:all var(--t);
+}
+.toolbar-btn:hover { background:rgba(26,115,232,0.1); border-color:rgba(26,115,232,0.22); color:var(--blue-light); }
+.toolbar-separator { width:1px; height:18px; background:var(--divider); margin:0 5px; }
+
+#contenidoTema {
+    width:100%; padding:16px; background:transparent; border:none;
+    color:var(--text-primary); font-family:var(--font-body); font-size:14px;
+    font-weight:300; line-height:1.75; resize:vertical; min-height:200px; outline:none;
+}
+#contenidoTema::placeholder { color:var(--text-dim); font-size:13px; line-height:1.8; }
+
+.editor-footer {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:9px 13px; background:rgba(0,0,0,0.14); border-top:1px solid var(--divider);
+}
+.contadores { display:flex; gap:16px; }
+.contador-item { display:flex; align-items:center; gap:5px; font-family:var(--font-accent); font-size:12px; color:var(--text-dim); }
+.contador-item i { font-size:10px; color:var(--blue-primary); }
+.editor-help { font-family:var(--font-body); font-size:11px; color:var(--text-dim); display:flex; align-items:center; gap:5px; }
+.editor-help i { color:var(--gold); font-size:10px; }
+
+/* Plantillas */
+.plantillas-container {
+    background:var(--bg-elevated); border:1px solid var(--glass-border);
+    border-radius:var(--radius-md); padding:16px;
+}
+.plantillas-header {
+    display:flex; align-items:center; gap:7px;
+    font-family:var(--font-primary); font-size:11px; font-weight:700;
+    color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;
+}
+.plantillas-header i { color:var(--gold); font-size:10px; }
+.plantillas-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.plantilla-btn {
+    display:flex; align-items:center; gap:7px; padding:8px 14px;
+    background:transparent; border:1px solid var(--glass-border); border-radius:40px;
+    color:var(--text-dim); font-family:var(--font-body); font-size:12px;
+    cursor:pointer; transition:all var(--t);
+}
+.plantilla-btn:hover { border-color:var(--gold-border); color:var(--gold); background:var(--gold-soft); }
+.plantilla-btn i { font-size:11px; }
+
+/* ── CONFIGURACIONES ── */
+.configuraciones-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+
+.configuracion-card {
+    background:var(--bg-elevated); border:1px solid var(--glass-border);
+    border-radius:var(--radius-md); padding:18px;
+}
+.config-header {
+    display:flex; align-items:center; gap:9px;
+    margin-bottom:14px; padding-bottom:11px; border-bottom:1px solid var(--divider);
+}
+.config-header i { color:var(--blue-primary); font-size:13px; }
+.config-header h4 { font-family:var(--font-primary); font-size:13px; font-weight:600; color:var(--text-primary); letter-spacing:-0.2px; }
+.config-content { display:flex; flex-direction:column; gap:9px; }
+
+.checkbox-option, .radio-option {
+    display:flex; align-items:center; gap:9px; cursor:pointer;
+    font-family:var(--font-body); font-size:13px; color:var(--text-muted); transition:color var(--t);
+}
+.checkbox-option:hover, .radio-option:hover { color:var(--text-primary); }
+.checkbox-option input, .radio-option input { width:15px; height:15px; cursor:pointer; accent-color:var(--blue-primary); flex-shrink:0; }
+
+/* Tags */
+.tags-input-container { display:flex; gap:8px; margin-bottom:9px; }
+#tagInput {
+    flex:1; padding:8px 11px; background:rgba(0,0,0,0.2);
+    border:1px solid var(--glass-border); border-radius:var(--radius-sm);
+    color:var(--text-primary); font-family:var(--font-body); font-size:12px; outline:none; transition:border-color var(--t);
+}
+#tagInput:focus { border-color:rgba(26,115,232,0.4); }
+#tagInput::placeholder { color:var(--text-dim); }
+.tag-add-btn {
+    padding:8px 11px; background:rgba(26,115,232,0.13); border:1px solid rgba(26,115,232,0.28);
+    border-radius:var(--radius-sm); color:var(--blue-light); font-size:12px; cursor:pointer; transition:all var(--t);
+}
+.tag-add-btn:hover { background:rgba(26,115,232,0.22); }
+
+.tags-suggestions { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px; }
+.tag-suggestion {
+    padding:4px 9px; background:transparent; border:1px solid var(--divider);
+    border-radius:40px; font-family:var(--font-accent); font-size:11px; color:var(--text-dim);
+    cursor:pointer; transition:all var(--t);
+}
+.tag-suggestion:hover { border-color:var(--gold-border); color:var(--gold); background:var(--gold-soft); }
+
+.tags-selected { display:flex; flex-wrap:wrap; gap:5px; min-height:6px; }
+.tag-item {
+    display:flex; align-items:center; gap:5px; padding:4px 9px;
+    background:rgba(26,115,232,0.11); border:1px solid rgba(26,115,232,0.22);
+    border-radius:40px; font-family:var(--font-accent); font-size:11px; color:var(--blue-light);
+}
+.tag-remove { cursor:pointer; font-size:10px; color:var(--text-dim); transition:color var(--t); background:none; border:none; padding:0; line-height:1; }
+.tag-remove:hover { color:#f87171; }
+
+/* ── BOTONES DE ACCIÓN ── */
+.form-actions {
+    display:flex; align-items:center; justify-content:flex-end; gap:10px;
+    padding:26px 0; border-top:1px solid var(--divider); flex-wrap:wrap;
+}
+.action-btn {
+    display:inline-flex; align-items:center; gap:8px; padding:11px 22px;
+    border-radius:40px; border:1px solid transparent;
+    font-family:var(--font-primary); font-size:13px; font-weight:600;
+    letter-spacing:0.3px; cursor:pointer; transition:all var(--t);
+}
+.action-btn.secondary { background:transparent; border-color:var(--glass-border); color:var(--text-muted); }
+.action-btn.secondary:hover { border-color:rgba(26,115,232,0.32); color:var(--blue-light); background:rgba(26,115,232,0.06); }
+.action-btn.tertiary { background:transparent; border-color:var(--gold-border); color:var(--gold); }
+.action-btn.tertiary:hover { background:var(--gold-soft); box-shadow:0 4px 14px rgba(245,166,35,0.12); }
+.action-btn.primary {
+    background:linear-gradient(135deg, var(--blue-primary), #0d47a1);
+    border-color:var(--blue-primary); color:#fff;
+    box-shadow:0 4px 16px rgba(26,115,232,0.32); padding:11px 26px;
+}
+.action-btn.primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,115,232,0.48); }
+
+/* ── VISTA PREVIA ── */
+.preview-section {
+    display:none; margin-bottom:36px; padding:26px;
+    background:var(--bg-card); border:1px solid rgba(26,115,232,0.22);
+    border-radius:var(--radius-xl);
+}
+.preview-section.visible { display:block; }
+.preview-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--divider); }
+.preview-header h3 { font-family:var(--font-primary); font-size:13px; font-weight:700; color:var(--blue-light); letter-spacing:-0.2px; }
+.preview-close {
+    background:transparent; border:1px solid var(--glass-border); color:var(--text-dim);
+    width:28px; height:28px; border-radius:7px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:12px; transition:all var(--t);
+}
+.preview-close:hover { border-color:rgba(248,113,113,0.35); color:#f87171; }
+.preview-content { font-family:var(--font-body); font-size:14px; color:var(--text-muted); line-height:1.7; }
+.preview-title-display { font-family:var(--font-primary); font-size:18px; font-weight:700; color:var(--text-primary); margin-bottom:8px; }
+.preview-meta { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.preview-badge {
+    display:inline-flex; align-items:center; gap:5px; padding:4px 10px;
+    border-radius:40px; font-size:11px; font-family:var(--font-accent);
+    background:rgba(26,115,232,0.12); border:1px solid rgba(26,115,232,0.2); color:var(--blue-light);
+}
+.preview-body { font-family:var(--font-body); font-size:14px; color:var(--text-muted); line-height:1.75; white-space:pre-wrap; }
+
+/* ── GUÍAS ── */
+.guias-section { padding:44px 0; border-top:1px solid var(--divider); }
+.guias-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+.guia-card { width: 300px; flex-shrink: 0; }
+
+.guia-card {
+    display:flex; gap:15px; padding:20px;
+    background:var(--bg-card); border:1px solid var(--glass-border);
+    border-radius:var(--radius-lg); transition:border-color var(--t);
+}
+.guia-card:hover { border-color:rgba(26,115,232,0.18); }
+.guia-icon {
+    width:38px; height:38px; background:rgba(26,115,232,0.1); border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--blue-primary); flex-shrink:0;
+}
+.guia-content h3 { font-family:var(--font-primary); font-size:13px; font-weight:700; color:var(--text-primary); margin-bottom:11px; letter-spacing:-0.2px; }
+.guia-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.guia-list li { display:flex; align-items:center; gap:7px; font-family:var(--font-body); font-size:12px; color:var(--text-dim); }
+.guia-list li i { color:var(--blue-primary); font-size:9px; flex-shrink:0; }
+
+/* ── FOOTER ── */
+.back-to-home-section { padding:16px 0 36px; display:flex; justify-content:center; }
+.back-to-home-btn {
+    display:inline-flex; align-items:center; gap:8px; padding:10px 20px;
+    background:transparent; border:1px solid var(--glass-border); border-radius:40px;
+    color:var(--text-dim); text-decoration:none;
+    font-family:var(--font-primary); font-size:12px; font-weight:500; transition:all var(--t);
+}
+.back-to-home-btn:hover { border-color:rgba(26,115,232,0.32); color:var(--blue-light); background:rgba(26,115,232,0.06); }
+
+.footer {
+    padding: 60px 20px;
+    background: linear-gradient(180deg,
+        rgba(30,41,59,0.8) 0%,
+        rgba(15,23,42,0.9) 100%);
+    color: #fff;
+    margin-top: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg,
+        #8ab4f8 0%,
+        #4285f4 25%,
+        #fcd34d 50%,
+        #fbbf24 75%,
+        #8ab4f8 100%);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+}
+
+@keyframes gradientFlow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-quote {
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-bottom: 40px;
+    line-height: 1.8;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.footer-quote i {
+    color: #fcd34d;
+    margin: 0 15px;
+    animation: quoteIcon 2s ease-in-out infinite;
+}
+
+@keyframes quoteIcon {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.footer-copy p { margin: 10px 0; }
+
+.earth-message {
+    color: #8ab4f8;
+    font-weight: 600;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.earth-message i {
+    color: #fcd34d;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin: 0 10px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.78); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    z-index:500; align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.active { display:flex; }
+
+.modal-content {
+    width:100%; max-width:460px;
+    background:var(--bg-surface); border:1px solid rgba(26,115,232,0.2);
+    border-radius:var(--radius-xl); padding:34px;
+    box-shadow:var(--shadow-lg), 0 0 60px rgba(26,115,232,0.08);
+    opacity:0; transform:scale(0.88) translateY(24px);
+    transition: opacity 0.4s cubic-bezier(0.23,1,0.32,1), transform 0.4s cubic-bezier(0.23,1,0.32,1);
+}
+.modal-content.modal-enter {
+    opacity:1; transform:scale(1) translateY(0);
+}
+
+/* Icono de éxito con pulso */
+.success-icon {
+    width:72px; height:72px;
+    background:linear-gradient(135deg, rgba(26,115,232,0.18), rgba(13,71,161,0.22));
+    border:1.5px solid rgba(26,115,232,0.4); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 20px; font-size:30px; color:var(--blue-light);
+    animation: successPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(26,115,232,0.4);
+}
+@keyframes successPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(26,115,232,0.4); }
+    70%  { box-shadow: 0 0 0 16px rgba(26,115,232,0);   }
+    100% { box-shadow: 0 0 0 0   rgba(26,115,232,0);   }
+}
+
+/* Spinner en botón publicar */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.fa-spin { animation: spin 0.7s linear infinite; }
+
+.modal-header { display:flex; justify-content:flex-end; margin-bottom:6px; }
+.modal-close {
+    background:transparent; border:1px solid var(--glass-border); color:var(--text-dim);
+    width:30px; height:30px; border-radius:7px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:12px; transition:all var(--t);
+}
+.modal-close:hover { border-color:rgba(248,113,113,0.38); color:#f87171; }
+.modal-body { text-align:center; }
+.modal-title { font-family:var(--font-primary); font-size:19px; font-weight:800; color:var(--text-primary); letter-spacing:-0.5px; margin-bottom:18px; }
+.success-summary {
+    background:var(--bg-elevated); border:1px solid var(--glass-border);
+    border-radius:var(--radius-md); padding:14px; margin-bottom:16px;
+    text-align:left; display:flex; flex-direction:column; gap:9px;
+}
+.summary-item { display:flex; align-items:flex-start; gap:9px; }
+.summary-label { font-family:var(--font-primary); font-size:11px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.7px; min-width:65px; padding-top:1px; }
+.summary-value { font-family:var(--font-body); font-size:13px; color:var(--text-muted); line-height:1.5; }
+.modal-message { font-family:var(--font-body); font-size:13px; color:var(--text-dim); line-height:1.6; margin-bottom:20px; }
+.modal-actions { display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
+.modal-btn {
+    display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px;
+    border-radius:40px; border:1px solid transparent;
+    font-family:var(--font-primary); font-size:13px; font-weight:600; cursor:pointer; transition:all var(--t);
+}
+.modal-btn.primary { background:linear-gradient(135deg, var(--blue-primary), #0d47a1); color:#fff; box-shadow:0 4px 14px rgba(26,115,232,0.28); }
+.modal-btn.primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,115,232,0.42); }
+.modal-btn.secondary { background:transparent; border-color:var(--glass-border); color:var(--text-muted); }
+.modal-btn.secondary:hover { border-color:rgba(26,115,232,0.28); color:var(--blue-light); background:rgba(26,115,232,0.06); }
+.modal-btn.tertiary { background:transparent; border-color:var(--glass-border); color:var(--text-dim); font-size:12px; }
+.modal-btn.tertiary:hover { color:var(--text-muted); }
+
+.modal-share { border-top:1px solid var(--divider); padding-top:14px; }
+.modal-share p { font-family:var(--font-body); font-size:12px; color:var(--text-dim); margin-bottom:9px; }
+.share-buttons { display:flex; justify-content:center; gap:9px; }
+.share-btn {
+    width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--glass-border); background:transparent;
+    color:var(--text-dim); font-size:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:all var(--t);
+}
+.share-btn:hover { background:rgba(26,115,232,0.1); border-color:rgba(26,115,232,0.28); color:var(--blue-light); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .with-fixed-header { padding-top: 80px; }
+    .header { height:80px; padding:0 20px; }
+    .header-logo { height:42px; }
+    .nuevo-tema-hero { padding:32px 0 28px; margin-bottom:32px; }
+    .nuevo-tema-title { font-size:24px; }
+    .form-section { padding:18px; border-radius:var(--radius-lg); margin-bottom:28px; }
+    .categorias-grid, .configuraciones-grid, .guias-container { grid-template-columns:1fr; }
+    .form-actions { justify-content:stretch; flex-direction:column; }
+    .action-btn { justify-content:center; }
+    .editor-footer { flex-direction:column; align-items:flex-start; gap:7px; }
+    .modal-content { padding:22px 18px; }
+}
+@media (max-width: 480px) {
+    .container { padding: 0 14px; }
+    .plantillas-grid { flex-direction:column; }
+    .plantilla-btn { justify-content:center; }
+    .hero-tips { gap:6px; }
+}
+    </style>
+</head>
+<body>
+    <div class="planet-background"></div>
+
+    <div class="container with-fixed-header">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <a href="index.html">
+                    <img src="IMG/KUNAP-LOGO.png" alt="KUNAP logo" class="header-logo">
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="nuevo-tema-hero">
+            <div class="nuevo-tema-hero-content">
+                <div class="hero-back">
+                    <a href="foro.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Volver al Foro</span>
+                    </a>
+                </div>
+                <h1 class="nuevo-tema-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Crear Nuevo Tema
+                </h1>
+                <p class="nuevo-tema-subtitle">Comparte tus ideas, preguntas o conocimientos con la comunidad KUNAP</p>
+                <div class="hero-tips">
+                    <div class="tip"><i class="fas fa-lightbulb"></i><span>Sé específico en el título</span></div>
+                    <div class="tip"><i class="fas fa-hands-helping"></i><span>Sé respetuoso con la comunidad</span></div>
+                    <div class="tip"><i class="fas fa-search"></i><span>Revisa temas similares antes</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario Principal -->
+        <section class="nuevo-tema-container">
+            <form id="nuevoTemaForm">
+
+                <!-- 1. Categoría -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">1</div>
+                        <div class="section-title">
+                            <h3><i class="fas fa-tag"></i> Categoría del Tema</h3>
+                            <p>Selecciona la categoría que mejor describa tu tema</p>
+                        </div>
+                    </div>
+                    <div class="categorias-grid">
+                        <label class="categoria-card" data-categoria="clima">
+                            <input type="radio" name="categoria" value="clima" required>
+                            <div class="categoria-content">
+                                <div class="categoria-icon clima"><i class="fas fa-thermometer-half"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Cambio Climático</h4>
+                                    <p>Clima, temperaturas, fenómenos atmosféricos</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="naturaleza">
+                            <input type="radio" name="categoria" value="naturaleza">
+                            <div class="categoria-content">
+                                <div class="categoria-icon naturaleza"><i class="fas fa-leaf"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Naturaleza y Ecosistemas</h4>
+                                    <p>Flora, fauna, biodiversidad, conservación</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="ciclos">
+                            <input type="radio" name="categoria" value="ciclos">
+                            <div class="categoria-content">
+                                <div class="categoria-icon ciclos"><i class="fas fa-recycle"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Ciclos Naturales</h4>
+                                    <p>Agua, carbono, fósforo, fotosíntesis</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="comunidad">
+                            <input type="radio" name="categoria" value="comunidad">
+                            <div class="categoria-content">
+                                <div class="categoria-icon comunidad"><i class="fas fa-users"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Acción Comunitaria</h4>
+                                    <p>Proyectos, voluntariado, iniciativas locales</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="tecnologia">
+                            <input type="radio" name="categoria" value="tecnologia">
+                            <div class="categoria-content">
+                                <div class="categoria-icon tecnologia"><i class="fas fa-solar-panel"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Tecnología Verde</h4>
+                                    <p>Innovación, energías renovables, sostenibilidad</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="educacion">
+                            <input type="radio" name="categoria" value="educacion">
+                            <div class="categoria-content">
+                                <div class="categoria-icon educacion"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Educación Ambiental</h4>
+                                    <p>Aprendizaje, conciencia, recursos educativos</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                        <label class="categoria-card" data-categoria="otros">
+                            <input type="radio" name="categoria" value="otros">
+                            <div class="categoria-content">
+                                <div class="categoria-icon otros"><i class="fas fa-ellipsis-h"></i></div>
+                                <div class="categoria-info">
+                                    <h4>Otros Temas</h4>
+                                    <p>Temas que no encajan en las categorías anteriores</p>
+                                </div>
+                                <div class="categoria-check"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. Título -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">2</div>
+                        <div class="section-title">
+                            <h3><i class="fas fa-heading"></i> Título del Tema</h3>
+                            <p>Escribe un título claro y descriptivo para tu tema</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-container">
+                            <input type="text" id="tituloTema" name="titulo" required
+                                   placeholder="Ej: ¿Cómo implementar energía solar en hogares panameños?"
+                                   maxlength="120" class="titulo-input">
+                            <div class="input-counter"><span id="tituloCounter">0</span>/120</div>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Un buen título atrae más participación. Sé claro y específico.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Contenido -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">3</div>
+                        <div class="section-title">
+                            <h3><i class="fas fa-align-left"></i> Contenido del Tema</h3>
+                            <p>Explica tu tema en detalle. Límite: 300 palabras</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="editor-container">
+                            <div class="editor-toolbar">
+                                <button type="button" class="toolbar-btn" data-action="bold" title="Negrita"><i class="fas fa-bold"></i></button>
+                                <button type="button" class="toolbar-btn" data-action="italic" title="Cursiva"><i class="fas fa-italic"></i></button>
+                                <button type="button" class="toolbar-btn" data-action="link" title="Enlace"><i class="fas fa-link"></i></button>
+                                <button type="button" class="toolbar-btn" data-action="list" title="Lista"><i class="fas fa-list"></i></button>
+                                <button type="button" class="toolbar-btn" data-action="image" title="Imagen"><i class="fas fa-image"></i></button>
+                                <div class="toolbar-separator"></div>
+                                <button type="button" class="toolbar-btn" data-action="help" title="Ayuda"><i class="fas fa-question-circle"></i></button>
+                            </div>
+                            <textarea id="contenidoTema" name="contenido" required
+                                      placeholder="Describe tu tema aquí...
+¿Qué quieres compartir o preguntar?
+¿Qué información relevante puedes aportar?
+¿Qué esperas de la discusión?"
+                                      rows="10" maxlength="2000"></textarea>
+                            <div class="editor-footer">
+                                <div class="contadores">
+                                    <div class="contador-item">
+                                        <i class="fas fa-font"></i>
+                                        <span id="caracteresCounter">0</span>/2000
+                                    </div>
+                                    <div class="contador-item">
+                                        <i class="fas fa-file-word"></i>
+                                        <span id="palabrasCounter">0</span>/300 palabras
+                                    </div>
+                                </div>
+                                <div class="editor-help">
+                                    <i class="fas fa-lightbulb"></i>
+                                    **negrita**, *cursiva*, [enlaces]
+                                </div>
+                            </div>
+                        </div>
+                        <div class="plantillas-container">
+                            <div class="plantillas-header">
+                                <i class="fas fa-magic"></i>
+                                <span>¿Necesitas ideas? Usa una plantilla</span>
+                            </div>
+                            <div class="plantillas-grid">
+                                <button type="button" class="plantilla-btn" data-plantilla="pregunta">
+                                    <i class="fas fa-question"></i><span>Plantilla de Pregunta</span>
+                                </button>
+                                <button type="button" class="plantilla-btn" data-plantilla="discusion">
+                                    <i class="fas fa-comments"></i><span>Plantilla de Discusión</span>
+                                </button>
+                                <button type="button" class="plantilla-btn" data-plantilla="recurso">
+                                    <i class="fas fa-share-alt"></i><span>Plantilla de Recurso</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Configuraciones -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-number">4</div>
+                        <div class="section-title">
+                            <h3><i class="fas fa-cog"></i> Configuraciones</h3>
+                            <p>Opciones adicionales para tu tema</p>
+                        </div>
+                    </div>
+                    <div class="configuraciones-grid">
+                        <div class="configuracion-card">
+                            <div class="config-header"><i class="fas fa-bell"></i><h4>Notificaciones</h4></div>
+                            <div class="config-content">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="notificaciones" checked>
+                                    <span>Recibir notificaciones de respuestas</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="email_notificaciones">
+                                    <span>Recibir notificaciones por email</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="configuracion-card">
+                            <div class="config-header"><i class="fas fa-lock"></i><h4>Privacidad</h4></div>
+                            <div class="config-content">
+                                <label class="radio-option">
+                                    <input type="radio" name="privacidad" value="publico" checked>
+                                    <span>Tema público (todos pueden ver)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="privacidad" value="miembros">
+                                    <span>Solo miembros registrados</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="configuracion-card">
+                            <div class="config-header"><i class="fas fa-tags"></i><h4>Etiquetas</h4></div>
+                            <div class="config-content">
+                                <div class="tags-container">
+                                    <div class="tags-input-container">
+                                        <input type="text" id="tagInput" placeholder="Añadir etiqueta..." maxlength="20">
+                                        <button type="button" class="tag-add-btn"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                    <div class="tags-suggestions">
+                                        <span class="tag-suggestion" data-tag="panama">Panamá</span>
+                                        <span class="tag-suggestion" data-tag="sostenibilidad">Sostenibilidad</span>
+                                        <span class="tag-suggestion" data-tag="ecologia">Ecología</span>
+                                        <span class="tag-suggestion" data-tag="comunidad">Comunidad</span>
+                                    </div>
+                                    <div class="tags-selected" id="tagsContainer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="form-actions">
+                    <button type="button" class="action-btn secondary" id="previewBtn">
+                        <i class="fas fa-eye"></i><span>Vista Previa</span>
+                    </button>
+                    <button type="button" class="action-btn tertiary" id="saveDraftBtn">
+                        <i class="fas fa-save"></i><span>Guardar Borrador</span>
+                    </button>
+                    <button type="submit" class="action-btn primary" id="publishBtn">
+                        <i class="fas fa-paper-plane"></i><span>Publicar Tema</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Vista Previa -->
+        <section class="preview-section" id="previewSection">
+            <div class="preview-header">
+                <h3><i class="fas fa-eye"></i> Vista Previa del Tema</h3>
+                <button class="preview-close" id="previewCloseBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="preview-content" id="previewContent">
+                <p style="color:var(--text-dim); font-size:13px;">Completa el formulario para ver la vista previa.</p>
+            </div>
+        </section>
+
+        <!-- Guías -->
+        <section class="guias-section">
+            <div class="guias-container">
+                <div class="guia-card">
+                    <div class="guia-icon"><i class="fas fa-book"></i></div>
+                    <div class="guia-content">
+                        <h3>Guía de Publicación</h3>
+                        <ul class="guia-list">
+                            <li><i class="fas fa-check"></i> Sé claro y conciso</li>
+                            <li><i class="fas fa-check"></i> Usa ejemplos concretos</li>
+                            <li><i class="fas fa-check"></i> Formula preguntas específicas</li>
+                            <li><i class="fas fa-check"></i> Respeta las opiniones ajenas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="guia-card">
+                    <div class="guia-icon"><i class="fas fa-users"></i></div>
+                    <div class="guia-content">
+                        <h3>Normas de la Comunidad</h3>
+                        <ul class="guia-list">
+                            <li><i class="fas fa-check"></i> No spam ni autopromoción</li>
+                            <li><i class="fas fa-check"></i> Evita contenido duplicado</li>
+                            <li><i class="fas fa-check"></i> Cita tus fuentes</li>
+                            <li><i class="fas fa-check"></i> Mantén el respeto siempre</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="guia-card">
+                    <div class="guia-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="guia-content">
+                        <h3>Consejos para Mejor Participación</h3>
+                        <ul class="guia-list">
+                            <li><i class="fas fa-check"></i> Responde a los comentarios</li>
+                            <li><i class="fas fa-check"></i> Comparte recursos útiles</li>
+                            <li><i class="fas fa-check"></i> Actualiza tu tema si es necesario</li>
+                            <li><i class="fas fa-check"></i> Participa en otros temas también</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="back-to-home-section">
+            <a href="foro.html" class="back-to-home-btn">
+                <i class="fas fa-arrow-left"></i><span>Volver al Foro</span>
+            </a>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-message">
+                    <p class="footer-quote">
+                        <i class="fas fa-quote-left"></i>
+                        KUNAP es un espacio donde la información, la comunidad y la conciencia se conectan para cuidar la vida.
+                        <i class="fas fa-quote-right"></i>
+                    </p>
+                </div>
+                <div class="footer-copy">
+                    <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+                    <p class="earth-message">
+                        <i class="fas fa-heart"></i> Cuidemos nuestro hogar
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="modalCloseBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                <h2 class="modal-title">¡Tema Publicado Exitosamente!</h2>
+                <div class="success-summary">
+                    <div class="summary-item">
+                        <div class="summary-label">Categoría</div>
+                        <div class="summary-value" id="modalCategoria">—</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Título</div>
+                        <div class="summary-value" id="modalTitulo">—</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Palabras</div>
+                        <div class="summary-value" id="modalPalabras">—</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Fecha</div>
+                        <div class="summary-value" id="modalFecha">—</div>
+                    </div>
+                </div>
+                <p class="modal-message">
+                    Tu tema ha sido publicado en el foro y ya está disponible para que la comunidad participe.
+                    Recibirás notificaciones cuando haya nuevas respuestas.
+                </p>
+                <div class="modal-actions">
+                    <button class="modal-btn primary" id="viewTopicBtn">
+                        <i class="fas fa-eye"></i><span>Ver Tema Publicado</span>
+                    </button>
+                    <button class="modal-btn secondary" id="newTopicBtn">
+                        <i class="fas fa-plus"></i><span>Crear Otro Tema</span>
+                    </button>
+                    <button class="modal-btn tertiary" id="goToForumBtn">
+                        <i class="fas fa-comments"></i><span>Ir al Foro</span>
+                    </button>
+                </div>
+                <div class="modal-share">
+                    <p>Comparte tu tema:</p>
+                    <div class="share-buttons">
+                        <button class="share-btn facebook"><i class="fab fa-facebook-f"></i></button>
+                        <button class="share-btn twitter"><i class="fab fa-twitter"></i></button>
+                        <button class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></button>
+                        <button class="share-btn link"><i class="fas fa-link"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // ── Contadores ──
+        const tituloInput    = document.getElementById('tituloTema');
+        const contenidoInput = document.getElementById('contenidoTema');
+        const tituloCounter  = document.getElementById('tituloCounter');
+        const caractCounter  = document.getElementById('caracteresCounter');
+        const palabrasCounter= document.getElementById('palabrasCounter');
+
+        tituloInput?.addEventListener('input', () => {
+            tituloCounter.textContent = tituloInput.value.length;
+        });
+
+        contenidoInput?.addEventListener('input', () => {
+            const val = contenidoInput.value;
+            caractCounter.textContent = val.length;
+            const words = val.trim() === '' ? 0 : val.trim().split(/\s+/).length;
+            palabrasCounter.textContent = words;
+            if (words > 300) palabrasCounter.style.color = '#f87171';
+            else palabrasCounter.style.color = '';
+        });
+
+        // ── Plantillas ──
+        const plantillas = {
+            pregunta: `¿Cuál es tu pregunta principal?
+
+Contexto:
+Explica brevemente el contexto de tu pregunta y por qué es relevante para la comunidad.
+
+Lo que ya investigué:
+- Punto 1
+- Punto 2
+
+¿Qué espero aprender con sus respuestas?`,
+            discusion: `Tema de discusión: [escribe aquí]
+
+Contexto del tema:
+¿Por qué este tema es importante hoy? Comparte datos o noticias relevantes.
+
+Mi posición / perspectiva:
+Describe tu punto de vista de forma clara y respetuosa.
+
+Preguntas para la discusión:
+1. ¿Qué opinan sobre...?
+2. ¿Han tenido experiencias con...?`,
+            recurso: `Recurso compartido: [nombre del recurso]
+
+¿De qué trata?
+Breve descripción del recurso que estás compartiendo.
+
+¿Por qué lo recomiendo?
+Explica el valor de este recurso para la comunidad KUNAP.
+
+Enlace / fuente: [aquí]
+
+Categorías relacionadas: #medioambiente #panama`
+        };
+
+        document.querySelectorAll('.plantilla-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.plantilla;
+                if (plantillas[key] && contenidoInput) {
+                    contenidoInput.value = plantillas[key];
+                    contenidoInput.dispatchEvent(new Event('input'));
+                }
+            });
+        });
+
+        // ── Tags ──
+        const tagInput    = document.getElementById('tagInput');
+        const tagsContainer = document.getElementById('tagsContainer');
+        const selectedTags = new Set();
+
+        function addTag(val) {
+            const tag = val.trim().toLowerCase();
+            if (!tag || selectedTags.has(tag) || selectedTags.size >= 5) return;
+            selectedTags.add(tag);
+            const el = document.createElement('span');
+            el.className = 'tag-item';
+            el.innerHTML = `${tag}<button class="tag-remove" aria-label="Eliminar ${tag}">×</button>`;
+            el.querySelector('.tag-remove').addEventListener('click', () => {
+                selectedTags.delete(tag); el.remove();
+            });
+            tagsContainer.appendChild(el);
+            if (tagInput) tagInput.value = '';
+        }
+
+        document.querySelector('.tag-add-btn')?.addEventListener('click', () => addTag(tagInput.value));
+        tagInput?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addTag(tagInput.value); } });
+        document.querySelectorAll('.tag-suggestion').forEach(s => {
+            s.addEventListener('click', () => addTag(s.dataset.tag));
+        });
+
+        // ── Vista Previa ──
+        const previewBtn     = document.getElementById('previewBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewContent = document.getElementById('previewContent');
+        const previewClose   = document.getElementById('previewCloseBtn');
+
+        previewBtn?.addEventListener('click', () => {
+            const titulo    = tituloInput?.value || '(Sin título)';
+            const contenido = contenidoInput?.value || '(Sin contenido)';
+            const catEl     = document.querySelector('input[name="categoria"]:checked');
+            const catLabel  = catEl ? document.querySelector(`[data-categoria="${catEl.value}"] h4`)?.textContent : 'Sin categoría';
+
+            previewContent.innerHTML = `
+                <div class="preview-meta">
+                    <span class="preview-badge"><i class="fas fa-tag"></i> ${catLabel}</span>
+                    <span class="preview-badge"><i class="fas fa-clock"></i> Ahora</span>
+                </div>
+                <div class="preview-title-display">${titulo}</div>
+                <div class="preview-body">${contenido}</div>`;
+
+            previewSection.classList.add('visible');
+            previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        previewClose?.addEventListener('click', () => previewSection.classList.remove('visible'));
+
+        // ── Guardar Borrador ──
+        document.getElementById('saveDraftBtn')?.addEventListener('click', () => {
+            const btn = document.getElementById('saveDraftBtn');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i><span>Borrador guardado</span>';
+            btn.style.borderColor = 'rgba(74,222,128,0.35)';
+            btn.style.color = '#4ade80';
+            setTimeout(() => { btn.innerHTML = orig; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
+        });
+
+        // ── Publicar ──
+        const form        = document.getElementById('nuevoTemaForm');
+        const modal       = document.getElementById('successModal');
+        const modalClose  = document.getElementById('modalCloseBtn');
+        const newTopicBtn = document.getElementById('newTopicBtn');
+        const goForumBtn  = document.getElementById('goToForumBtn');
+        const publishBtn  = document.getElementById('publishBtn');
+
+        // Validación visual en campos
+        function showFieldError(el, msg) {
+            el.style.borderColor = '#f87171';
+            el.style.boxShadow   = '0 0 0 3px rgba(248,113,113,0.15)';
+            let err = el.parentElement.querySelector('.field-error');
+            if (!err) {
+                err = document.createElement('span');
+                err.className = 'field-error';
+                err.style.cssText = 'display:flex;align-items:center;gap:6px;color:#f87171;font-size:12px;font-family:var(--font-body);margin-top:6px;';
+                el.parentElement.appendChild(err);
+            }
+            err.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${msg}`;
+        }
+
+        function clearFieldError(el) {
+            el.style.borderColor = '';
+            el.style.boxShadow   = '';
+            const err = el.parentElement.querySelector('.field-error');
+            if (err) err.remove();
+        }
+
+        tituloInput?.addEventListener('input',    () => clearFieldError(tituloInput));
+        contenidoInput?.addEventListener('input', () => clearFieldError(contenidoInput));
+
+        // Estado de simulación de publicación
+        let temas = JSON.parse(localStorage.getItem('kunap_temas') || '[]');
+
+        form?.addEventListener('submit', e => {
+            e.preventDefault();
+
+            // — Validaciones —
+            const catEl   = document.querySelector('input[name="categoria"]:checked');
+            const titulo  = tituloInput?.value.trim();
+            const contenido = contenidoInput?.value.trim();
+            const words   = contenido ? contenido.split(/\s+/).filter(Boolean).length : 0;
+            let valid = true;
+
+            if (!catEl) {
+                const grid = document.querySelector('.categorias-grid');
+                let err = grid.parentElement.querySelector('.field-error');
+                if (!err) {
+                    err = document.createElement('span');
+                    err.className = 'field-error';
+                    err.style.cssText = 'display:flex;align-items:center;gap:6px;color:#f87171;font-size:12px;font-family:var(--font-body);margin-top:8px;';
+                    grid.after(err);
+                }
+                err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Selecciona una categoría para continuar.';
+                valid = false;
+            } else {
+                document.querySelector('.field-error')?.remove();
+            }
+
+            if (!titulo || titulo.length < 5) {
+                showFieldError(tituloInput, 'El título debe tener al menos 5 caracteres.');
+                valid = false;
+            }
+
+            if (!contenido || words < 5) {
+                showFieldError(contenidoInput, 'El contenido debe tener al menos 5 palabras.');
+                valid = false;
+            }
+
+            if (words > 300) {
+                showFieldError(contenidoInput, 'El contenido supera el límite de 300 palabras.');
+                valid = false;
+            }
+
+            if (!valid) {
+                // Scroll al primer error
+                document.querySelector('.field-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // — Simulación de publicación con loading —
+            const origHTML = publishBtn.innerHTML;
+            publishBtn.disabled = true;
+            publishBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Publicando...</span>';
+            publishBtn.style.opacity = '0.75';
+
+            setTimeout(() => {
+                // Guardar en localStorage (simula base de datos)
+                const catLabel = document.querySelector(`[data-categoria="${catEl.value}"] h4`)?.textContent || catEl.value;
+                const fecha    = new Date().toLocaleDateString('es-PA', { year:'numeric', month:'long', day:'numeric' });
+                const hora     = new Date().toLocaleTimeString('es-PA', { hour:'2-digit', minute:'2-digit' });
+                const tema = {
+                    id:         Date.now(),
+                    categoria:  catLabel,
+                    titulo,
+                    contenido,
+                    palabras:   words,
+                    tags:       [...selectedTags],
+                    fecha,
+                    hora,
+                    privacidad: document.querySelector('input[name="privacidad"]:checked')?.value || 'publico',
+                    respuestas: 0,
+                    vistas:     0
+                };
+                temas.push(tema);
+                localStorage.setItem('kunap_temas', JSON.stringify(temas));
+
+                // Restaurar botón
+                publishBtn.disabled  = false;
+                publishBtn.innerHTML = origHTML;
+                publishBtn.style.opacity = '';
+
+                // Rellenar modal
+                document.getElementById('modalCategoria').textContent = catLabel;
+                document.getElementById('modalTitulo').textContent    = titulo;
+                document.getElementById('modalPalabras').textContent  = `${words} palabras`;
+                document.getElementById('modalFecha').textContent     = `${fecha} · ${hora}`;
+
+                // Mostrar modal con animación
+                modal.classList.add('active');
+                requestAnimationFrame(() => {
+                    modal.querySelector('.modal-content').classList.add('modal-enter');
+                });
+
+            }, 1800); // Simula latencia de red
+        });
+
+        function closeModal() {
+            modal.querySelector('.modal-content').classList.remove('modal-enter');
+            modal.classList.remove('active');
+        }
+
+        modalClose?.addEventListener('click', closeModal);
+        modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+        newTopicBtn?.addEventListener('click', () => {
+            closeModal();
+            form?.reset();
+            tagsContainer.innerHTML = '';
+            selectedTags.clear();
+            tituloCounter.textContent  = '0';
+            caractCounter.textContent  = '0';
+            palabrasCounter.textContent= '0';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        goForumBtn?.addEventListener('click', () => { window.location.href = 'foro.html'; });
+
+    });
+    </script>
+</body>
+</html>

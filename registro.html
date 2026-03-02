@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceder · KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+    --blue:   #1a73e8;
+    --bludk:  #0d47a1;
+    --blult:  #4a9af0;
+    --gold:   #f5a623;
+    --bg:     #070d17;
+    --surf:   #0d1626;
+    --card:   #111d30;
+    --glass:  rgba(13,22,38,0.55);
+    --bord:   rgba(255,255,255,0.08);
+    --tp:     #e8f0fe;
+    --tm:     #7a9cc0;
+    --td:     #3a566e;
+    --t:      0.28s ease;
+}
+
+html, body { height:100%; overflow:hidden; font-family:'Poppins',sans-serif; background:var(--bg); }
+
+/* ═══ FIXED SPLIT LAYOUT ═══ */
+.page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: row;
+}
+
+/* ═══ LEFT COLUMN — fixed, dark, blue ═══ */
+.col-left {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 52px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #070d17 0%, #0c1a36 45%, #0f2550 100%);
+    color: var(--tp);
+}
+
+.col-left::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+        radial-gradient(ellipse 65% 50% at 15% 20%, rgba(26,115,232,.22) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 35% at 85% 80%, rgba(245,166,35,.08) 0%, transparent 55%);
+    pointer-events:none;
+}
+
+.dot-bg {
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(138,180,248,.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events:none;
+}
+
+.orb { position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; }
+.oa  { width:320px; height:320px; background:rgba(26,115,232,.2);  top:-100px;  left:-100px; }
+.ob  { width:200px; height:200px; background:rgba(245,166,35,.1);  bottom:40px; right:-50px; }
+.oc  { width:180px; height:180px; background:rgba(74,154,240,.12); top:45%;     left:48%;    transform:translate(-50%,-50%); }
+
+.left-body {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.logo-box { margin-bottom:30px; }
+.logo-box img {
+    height: 80px; width:auto;
+    filter: drop-shadow(0 0 12px rgba(138,180,248,.7)) drop-shadow(0 0 30px rgba(59,130,246,.5)) brightness(1.25);
+    animation: gp 3s ease-in-out infinite;
+}
+@keyframes gp {
+    0%,100% { filter: drop-shadow(0 0 10px rgba(138,180,248,.65)) drop-shadow(0 0 26px rgba(59,130,246,.45)) brightness(1.2); }
+    50%      { filter: drop-shadow(0 0 20px rgba(138,180,248,.9))  drop-shadow(0 0 44px rgba(59,130,246,.65)) brightness(1.35); }
+}
+
+.ltitle {
+    font-family:'Montserrat',sans-serif;
+    font-size: clamp(1.45rem,2.2vw,2rem);
+    font-weight:900; line-height:1.2; letter-spacing:-0.5px; margin-bottom:14px;
+}
+.ltitle .g {
+    background: linear-gradient(130deg, var(--blult), var(--gold));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+.lsub {
+    font-family:'Quicksand',sans-serif;
+    font-size:.93rem; color:var(--tm); font-weight:500; line-height:1.75; margin-bottom:30px;
+}
+
+.chips { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+.chip {
+    display:flex; align-items:center; gap:7px; padding:7px 15px;
+    background:rgba(26,115,232,.12); border:1px solid rgba(26,115,232,.22); border-radius:40px;
+    font-family:'Quicksand',sans-serif; font-size:.8rem; font-weight:700; color:var(--tm);
+}
+.chip i { color:var(--blult); font-size:.7rem; }
+.chip strong { color:var(--tp); }
+
+.testi {
+    background:var(--glass); border:1px solid var(--bord);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-radius:18px; padding:20px 22px; text-align:left;
+}
+.tq { font-family:'Quicksand',sans-serif; font-size:.87rem; color:var(--tm); line-height:1.7; font-style:italic; margin-bottom:14px; }
+.ta { display:flex; align-items:center; gap:10px; }
+.av {
+    width:36px; height:36px; border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--bludk));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Montserrat',sans-serif; font-size:13px; font-weight:800; color:#fff; flex-shrink:0;
+}
+.an { font-size:.82rem; font-weight:700; color:var(--tp); font-family:'Montserrat',sans-serif; }
+.ar { font-size:.72rem; color:var(--td); font-family:'Quicksand',sans-serif; }
+.sts { margin-left:auto; color:var(--gold); font-size:.68rem; letter-spacing:2px; }
+
+/* ═══ RIGHT COLUMN — white, scrollable ═══ */
+.col-right {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 40px 56px;
+}
+.col-right::before {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle,rgba(26,115,232,.06) 0%,transparent 70%); pointer-events:none;
+}
+.col-right::-webkit-scrollbar { width:4px; }
+.col-right::-webkit-scrollbar-thumb { background:#cbd5e0; border-radius:4px; }
+
+.fbox { width:100%; max-width:380px; }
+
+/* Heading */
+.fhd { margin-bottom:24px; }
+.fhd h2 { font-family:'Montserrat',sans-serif; font-size:1.75rem; font-weight:900; color:#0f172a; letter-spacing:-0.5px; margin-bottom:5px; }
+.fhd p  { font-size:.88rem; color:#64748b; }
+
+/* Tabs */
+.tabs { display:flex; background:#e9eef5; border-radius:11px; padding:4px; margin-bottom:22px; }
+.tab {
+    flex:1; padding:9px; border:none; background:transparent; border-radius:8px;
+    font-family:'Poppins',sans-serif; font-size:.82rem; font-weight:600; color:#64748b;
+    cursor:pointer; transition:all var(--t);
+}
+.tab.on { background:#fff; color:#0f172a; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+
+.fview { display:none; }
+.fview.on { display:block; animation:fu .32s ease; }
+@keyframes fu { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* Google btn */
+.btn-g {
+    width:100%; padding:11px 18px; background:#fff; color:#1e293b;
+    border:1.5px solid #e2e8f0; border-radius:10px;
+    font-family:'Poppins',sans-serif; font-size:.87rem; font-weight:600;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:16px; transition:all var(--t);
+}
+.btn-g:hover { border-color:#b6c8e0; box-shadow:0 4px 14px rgba(0,0,0,.09); transform:translateY(-1px); }
+.btn-g:disabled { opacity:.65; cursor:not-allowed; transform:none; }
+.gsv { width:18px; height:18px; flex-shrink:0; }
+
+/* OR */
+.or { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.or::before,.or::after { content:''; flex:1; height:1px; background:#e2e8f0; }
+.or span { font-size:.72rem; color:#94a3b8; font-weight:700; letter-spacing:1px; white-space:nowrap; }
+
+/* Fields */
+.fg { margin-bottom:14px; }
+.fl { display:block; font-size:.8rem; font-weight:700; font-family:'Montserrat',sans-serif; color:#1e293b; margin-bottom:6px; letter-spacing:.2px; }
+.fi {
+    width:100%; padding:10px 13px; border:1.5px solid #e2e8f0; border-radius:9px;
+    font-family:'Poppins',sans-serif; font-size:.88rem; color:#1e293b; background:#fff;
+    outline:none; transition:border-color var(--t),box-shadow var(--t);
+}
+.fi::placeholder { color:#94a3b8; }
+.fi:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,115,232,.12); }
+.fi.err   { border-color:#f87171;   box-shadow:0 0 0 3px rgba(248,113,113,.12); }
+.fi.ok    { border-color:#4ade80; }
+
+.pw { position:relative; }
+.pw .fi { padding-right:42px; }
+.eye { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#94a3b8; cursor:pointer; font-size:13px; padding:4px; transition:color var(--t); }
+.eye:hover { color:#475569; }
+
+.r2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.remrow { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.ck { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.ck input { accent-color:var(--blue); width:14px; height:14px; }
+.ck span { font-size:.8rem; color:#475569; }
+.fgt { font-size:.8rem; color:var(--blue); text-decoration:none; font-weight:700; }
+.fgt:hover { color:var(--bludk); }
+
+/* Main buttons */
+.btn-m {
+    width:100%; padding:12px 20px; border:none; border-radius:10px;
+    font-family:'Montserrat',sans-serif; font-size:.9rem; font-weight:800; letter-spacing:.4px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px;
+    transition:all var(--t); margin-bottom:12px; color:#fff;
+}
+.btn-dk { background:#0f172a; }
+.btn-dk:hover { background:var(--blue); box-shadow:0 6px 20px rgba(26,115,232,.35); transform:translateY(-1px); }
+.btn-bl { background:linear-gradient(135deg,var(--blue),var(--bludk)); }
+.btn-bl:hover { filter:brightness(1.1); box-shadow:0 6px 20px rgba(26,115,232,.35); transform:translateY(-1px); }
+.btn-m:disabled { opacity:.65; cursor:not-allowed; transform:none !important; }
+
+/* Strength */
+.str { margin-top:5px; }
+.strbg { height:4px; background:#e2e8f0; border-radius:4px; overflow:hidden; }
+.strfill { height:100%; width:0%; border-radius:4px; transition:width .4s ease,background .4s ease; }
+.strlbl { font-size:.7rem; color:#94a3b8; margin-top:3px; }
+
+/* Terms */
+.tck { display:flex; align-items:flex-start; gap:8px; margin-bottom:14px; }
+.tck input { accent-color:var(--blue); margin-top:3px; flex-shrink:0; }
+.tck label { font-size:.77rem; color:#475569; line-height:1.5; }
+.tck a { color:var(--blue); font-weight:700; text-decoration:none; }
+
+/* Match error */
+.merr { display:none; align-items:center; gap:5px; font-size:.75rem; color:#f87171; margin-top:4px; }
+.merr i { font-size:.7rem; }
+
+/* Footer switch */
+.fsw { text-align:center; font-size:.82rem; color:#64748b; }
+.fsw a { color:var(--blue); font-weight:700; text-decoration:none; }
+.fsw a:hover { color:var(--bludk); }
+
+/* Botón volver */
+.btn-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background: transparent;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #94a3b8;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--t);
+}
+.btn-back:hover { border-color: #cbd5e0; color: #1e293b; background: #f1f5f9; }
+.btn-back i { font-size: .75rem; transition: transform var(--t); }
+.btn-back:hover i { transform: translateX(-3px); }
+
+/* Modal de éxito */
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.success-overlay.show { display: flex; }
+
+.success-modal {
+    background: #fff;
+    border-radius: 24px;
+    padding: 44px 40px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    animation: mPop .45s cubic-bezier(.23,1,.32,1);
+}
+
+@keyframes mPop {
+    from { opacity:0; transform: scale(.85) translateY(20px); }
+    to   { opacity:1; transform: scale(1)   translateY(0); }
+}
+
+.suc-icon {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(26,115,232,.12), rgba(13,71,161,.16));
+    border: 2px solid rgba(26,115,232,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: var(--blue);
+    animation: sucPulse 2s ease-in-out infinite;
+}
+@keyframes sucPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(26,115,232,.4); }
+    70%  { box-shadow: 0 0 0 16px rgba(26,115,232,0); }
+    100% { box-shadow: 0 0 0 0   rgba(26,115,232,0); }
+}
+
+.suc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -.4px;
+    margin-bottom: 10px;
+}
+
+.suc-msg {
+    font-size: .9rem;
+    color: #64748b;
+    line-height: 1.65;
+    margin-bottom: 26px;
+}
+
+.suc-name {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.suc-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.suc-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    font-size: .85rem;
+    color: #334155;
+    font-weight: 500;
+}
+.suc-item i { color: var(--blue); font-size: .88rem; width: 16px; text-align: center; }
+
+.btn-suc {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--blue), var(--bludk));
+    color: #fff;
+    border: none;
+    border-radius: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .92rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: all var(--t);
+}
+.btn-suc:hover { filter: brightness(1.1); box-shadow: 0 8px 24px rgba(26,115,232,.4); transform: translateY(-1px); }
+
+.countdown {
+    font-size: .78rem;
+    color: #94a3b8;
+    margin-top: 12px;
+}
+.toast {
+    position:fixed; top:24px; left:50%;
+    transform:translateX(-50%) translateY(-100px);
+    padding:13px 26px; border-radius:40px;
+    font-family:'Poppins',sans-serif; font-size:.87rem; font-weight:500;
+    display:flex; align-items:center; gap:9px;
+    z-index:9999; transition:transform .45s cubic-bezier(.23,1,.32,1);
+    box-shadow:0 12px 40px rgba(0,0,0,.2); white-space:nowrap; pointer-events:none;
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+.toast.ok  { background:#0f172a; color:#e8f0fe; border:1px solid rgba(26,115,232,.3); }
+.toast.bad { background:#1a0606; color:#fee2e2; border:1px solid rgba(248,113,113,.3); }
+.tok  { color:#4ade80; }
+.tbad { color:#f87171; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width:920px) {
+    html,body { overflow:auto; }
+    .page { position:relative; flex-direction:column; min-height:100vh; }
+    .col-left,.col-right { width:100%; height:auto; }
+    .col-left { padding:40px 30px; }
+    .col-right { padding:36px 28px; }
+    .logo-box img { height:68px; }
+}
+@media (max-width:480px) {
+    .col-right { padding:28px 18px; }
+    .r2 { grid-template-columns:1fr; }
+    .remrow { flex-direction:column; align-items:flex-start; gap:8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i id="tico"></i><span id="tmsg"></span></div>
+
+<div class="page">
+
+<!-- ════════ IZQUIERDA ════════ -->
+<div class="col-left">
+    <div class="dot-bg"></div>
+    <div class="orb oa"></div>
+    <div class="orb ob"></div>
+    <div class="orb oc"></div>
+
+    <div class="left-body">
+        <div class="logo-box">
+            <img src="IMG/KUNAP-LOGO.png" alt="KUNAP">
+        </div>
+
+        <h1 class="ltitle">
+            La naturaleza <span class="g">nos necesita.</span><br>
+            El planeta <span class="g">te necesita.</span>
+        </h1>
+
+        <p class="lsub">Únete a una comunidad comprometida con el conocimiento, la acción y el cuidado de Panamá y su entorno natural.</p>
+
+        <div class="chips">
+            <div class="chip"><i class="fas fa-users"></i><strong>1,250+</strong>&nbsp;miembros</div>
+            <div class="chip"><i class="fas fa-leaf"></i><strong>85+</strong>&nbsp;proyectos</div>
+            <div class="chip"><i class="fas fa-comments"></i><strong>340+</strong>&nbsp;debates</div>
+        </div>
+
+        <div class="testi">
+            <p class="tq">"KUNAP me ayudó a entender el impacto del cambio climático en Panamá y a actuar desde mi comunidad."</p>
+            <div class="ta">
+                <div class="av">MR</div>
+                <div>
+                    <div class="an">María Rodríguez</div>
+                    <div class="ar">Activista ambiental · Panamá</div>
+                </div>
+                <div class="sts">★★★★★</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════ DERECHA ════════ -->
+<div class="col-right">
+    <div class="fbox">
+
+        <div class="fhd">
+            <h2 id="fh2">Bienvenido de vuelta</h2>
+            <p id="fhp">Ingresa tus datos para continuar</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab on" data-m="login">Iniciar sesión</button>
+            <button class="tab"    data-m="reg">Crear cuenta</button>
+        </div>
+
+        <!-- ── LOGIN ── -->
+        <div class="fview on" id="vl">
+
+            <button class="btn-g" id="lgBtn">
+                <svg class="gsv" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                Continuar con Google
+            </button>
+
+            <div class="or"><span>O CON TU EMAIL</span></div>
+
+            <form id="loginForm" novalidate>
+                <div class="fg">
+                    <label class="fl" for="lEmail">Correo electrónico</label>
+                    <input class="fi" type="email" id="lEmail" placeholder="tu@correo.com" autocomplete="email">
+                </div>
+                <div class="fg">
+                    <label class="fl" for="lPass">Contraseña</label>
+                    <div class="pw">
+                        <input class="fi" type="password" id="lPass" placeholder="••••••••" autocomplete="current-password">
+                        <button type="button" class="eye" data-t="lPass"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="remrow">
+                    <label class="ck"><input type="checkbox" id="rem"><span>Recuérdame</span></label>
+                    <a href="#" class="fgt">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button type="submit" class="btn-m btn-dk" id="lBtn">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+                </button>
+            </form>
+
+            <p class="fsw">¿No tienes cuenta? <a href="#" id="toReg">Regístrate gratis</a></p>
+        </div>
+
+        <!-- ── REGISTRO ── -->
+        <div class="fview" id="vr">
+
+            <button class="btn-g" id="rgBtn">
+                <svg class="gsv" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                Registrarse con Google
+            </button>
+
+            <div class="or"><span>O CREA TU CUENTA</span></div>
+
+            <form id="regForm" novalidate>
+                <div class="r2">
+                    <div class="fg">
+                        <label class="fl" for="rNom">Nombre</label>
+                        <input class="fi" type="text" id="rNom" placeholder="Tu nombre" autocomplete="given-name">
+                    </div>
+                    <div class="fg">
+                        <label class="fl" for="rApe">Apellido</label>
+                        <input class="fi" type="text" id="rApe" placeholder="Tu apellido" autocomplete="family-name">
+                    </div>
+                </div>
+
+                <div class="fg">
+                    <label class="fl" for="rEmail">Correo electrónico</label>
+                    <input class="fi" type="email" id="rEmail" placeholder="tu@correo.com" autocomplete="email">
+                </div>
+
+                <div class="fg">
+                    <label class="fl" for="rPass">Contraseña</label>
+                    <div class="pw">
+                        <input class="fi" type="password" id="rPass" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+                        <button type="button" class="eye" data-t="rPass"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="str">
+                        <div class="strbg"><div class="strfill" id="sfill"></div></div>
+                        <div class="strlbl" id="slbl">Seguridad de la contraseña</div>
+                    </div>
+                </div>
+
+                <div class="fg">
+                    <label class="fl" for="rConf">Confirmar contraseña</label>
+                    <div class="pw">
+                        <input class="fi" type="password" id="rConf" placeholder="Repite tu contraseña" autocomplete="new-password">
+                        <button type="button" class="eye" data-t="rConf"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <div class="merr" id="merr"><i class="fas fa-times-circle"></i> Las contraseñas no coinciden</div>
+                </div>
+
+                <div class="tck">
+                    <input type="checkbox" id="rTerms">
+                    <label for="rTerms">Acepto los <a href="#">Términos y Condiciones</a> y la <a href="#">Política de Privacidad</a> de KUNAP</label>
+                </div>
+
+                <button type="submit" class="btn-m btn-bl" id="rBtn">
+                    <i class="fas fa-user-plus"></i> Crear mi cuenta
+                </button>
+            </form>
+
+            <p class="fsw">¿Ya tienes cuenta? <a href="#" id="toLog">Inicia sesión aquí</a></p>
+        </div>
+
+        <!-- Botón volver — dentro del fbox para que fluya normalmente -->
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Volver al inicio
+        </a>
+
+    </div><!-- /fbox -->
+
+</div><!-- /col-right -->
+
+</div><!-- /page -->
+
+<!-- ══ MODAL ÉXITO REGISTRO ══ -->
+<div class="success-overlay" id="sucOverlay">
+    <div class="success-modal">
+        <div class="suc-icon"><i class="fas fa-check"></i></div>
+        <h2 class="suc-title">¡Registro exitoso!</h2>
+        <p class="suc-msg">Bienvenido/a a la comunidad KUNAP, <span class="suc-name" id="sucName"></span>. Tu cuenta ha sido creada correctamente.</p>
+        <div class="suc-details">
+            <div class="suc-item"><i class="fas fa-user-check"></i> Cuenta verificada y activa</div>
+            <div class="suc-item"><i class="fas fa-envelope"></i> Correo de confirmación enviado</div>
+            <div class="suc-item"><i class="fas fa-leaf"></i> Acceso completo a la comunidad</div>
+        </div>
+        <button class="btn-suc" id="sucBtn">
+            <i class="fas fa-home"></i> Ir al inicio
+        </button>
+        <p class="countdown" id="sucCount">Redirigiendo en 5 segundos...</p>
+    </div>
+</div>
+
+<script>
+(function(){
+    const $ = id => document.getElementById(id);
+    const DB = 'kunap_users';
+    const SS = 'kunap_session';
+
+    /* ── DB helpers ── */
+    function getUsers(){ try{ return JSON.parse(localStorage.getItem(DB))||[]; }catch(e){ return []; } }
+    function saveUsers(u){ localStorage.setItem(DB, JSON.stringify(u)); }
+    function findUser(email){ return getUsers().find(u => u.email.toLowerCase()===email.toLowerCase()); }
+    function addUser(u){ const arr=getUsers(); arr.push(u); saveUsers(arr); }
+    function setSession(u){ localStorage.setItem(SS, JSON.stringify({nombre:u.nombre,email:u.email,ts:Date.now()})); }
+
+    /* ── Toast ── */
+    let tt;
+    function toast(msg, ok=true){
+        const el=$('toast');
+        $('tmsg').textContent=msg;
+        const ic=$('tico');
+        ic.className = ok ? 'fas fa-check-circle tok' : 'fas fa-exclamation-circle tbad';
+        el.className = 'toast show ' + (ok ? 'ok' : 'bad');
+        clearTimeout(tt);
+        tt=setTimeout(()=>el.classList.remove('show'),3600);
+    }
+
+    /* ── Tabs ── */
+    function switchMode(m){
+        document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.m===m));
+        const isL = m==='login';
+        $('vl').classList.toggle('on', isL);
+        $('vr').classList.toggle('on', !isL);
+        $('fh2').textContent = isL ? 'Bienvenido de vuelta'  : 'Crea tu cuenta';
+        $('fhp').textContent = isL ? 'Ingresa tus datos para continuar' : 'Únete a la comunidad KUNAP';
+    }
+
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchMode(t.dataset.m)));
+    $('toReg').addEventListener('click',e=>{e.preventDefault();switchMode('reg');});
+    $('toLog').addEventListener('click',e=>{e.preventDefault();switchMode('login');});
+
+    /* ── Toggle password ── */
+    document.querySelectorAll('.eye').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const inp=$(btn.dataset.t), ic=btn.querySelector('i'), show=inp.type==='password';
+            inp.type=show?'text':'password';
+            ic.classList.toggle('fa-eye',!show);
+            ic.classList.toggle('fa-eye-slash',show);
+        });
+    });
+
+    /* ── Strength bar ── */
+    const lvls=[
+        {p:'18%',c:'#f87171',l:'Muy débil'},
+        {p:'40%',c:'#fb923c',l:'Débil'},
+        {p:'62%',c:'#facc15',l:'Aceptable'},
+        {p:'82%',c:'#4ade80',l:'Fuerte'},
+        {p:'100%',c:'#22d3ee',l:'Muy fuerte'},
+    ];
+    $('rPass').addEventListener('input',()=>{
+        const v=$('rPass').value; let s=0;
+        if(v.length>=8) s++; if(/[A-Z]/.test(v)) s++; if(/[0-9]/.test(v)) s++;
+        if(/[^A-Za-z0-9]/.test(v)) s++; if(v.length>=14) s++;
+        const lv=lvls[Math.min(s,lvls.length-1)];
+        const f=$('sfill'); f.style.width=v?lv.p:'0%'; f.style.background=lv.c;
+        const lb=$('slbl'); lb.textContent=v?lv.l:'Seguridad de la contraseña'; lb.style.color=v?lv.c:'#94a3b8';
+    });
+
+    /* ── Confirm match ── */
+    $('rConf').addEventListener('input',()=>{
+        const m=$('rPass').value===$('rConf').value;
+        $('merr').style.display=($('rConf').value&&!m)?'flex':'none';
+        $('rConf').className='fi'+(($('rConf').value)?(m?' ok':' err'):'');
+    });
+
+    /* ── Google (simulado) ── */
+    function googleSim(btn){
+        btn.disabled=true;
+        const orig=btn.innerHTML;
+        btn.innerHTML='<i class="fas fa-spinner fa-spin" style="margin-right:8px"></i> Conectando con Google...';
+        setTimeout(()=>{ btn.disabled=false; btn.innerHTML=orig; toast('Google requiere OAuth en producción.',false); },1500);
+    }
+    $('lgBtn').addEventListener('click',()=>googleSim($('lgBtn')));
+    $('rgBtn').addEventListener('click',()=>googleSim($('rgBtn')));
+
+    /* ── LOGIN ── */
+    $('loginForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const email=$('lEmail').value.trim();
+        const pass=$('lPass').value;
+
+        if(!email){ $('lEmail').classList.add('err'); toast('Ingresa tu correo.',false); return; }
+        if(!pass){  $('lPass').classList.add('err');  toast('Ingresa tu contraseña.',false); return; }
+        $('lEmail').classList.remove('err'); $('lPass').classList.remove('err');
+
+        const btn=$('lBtn'), orig=btn.innerHTML;
+        btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Verificando...';
+
+        setTimeout(()=>{
+            const user=findUser(email);
+            if(!user){
+                btn.disabled=false; btn.innerHTML=orig;
+                $('lEmail').classList.add('err');
+                toast('No encontramos una cuenta con ese correo.',false); return;
+            }
+            if(user.password!==btoa(pass)){
+                btn.disabled=false; btn.innerHTML=orig;
+                $('lPass').classList.add('err');
+                toast('Contraseña incorrecta.',false); return;
+            }
+            if($('rem').checked) setSession(user);
+            toast('¡Hola de nuevo, '+user.nombre+'! Redirigiendo...');
+            setTimeout(()=>{ window.location.href='index.html'; },2000);
+        },1500);
+    });
+
+    ['lEmail','lPass'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('err')));
+
+    /* ── REGISTRO ── */
+    $('regForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const nombre=$('rNom').value.trim();
+        const apellido=$('rApe').value.trim();
+        const email=$('rEmail').value.trim();
+        const pass=$('rPass').value;
+        const conf=$('rConf').value;
+        const terms=$('rTerms').checked;
+        const btn=$('rBtn'), orig=btn.innerHTML;
+
+        let ok=true;
+        if(!nombre)   { $('rNom').classList.add('err');   ok=false; }
+        if(!apellido) { $('rApe').classList.add('err');   ok=false; }
+        if(!email||!email.includes('@')) { $('rEmail').classList.add('err'); ok=false; }
+        if(pass.length<8) { $('rPass').classList.add('err'); ok=false; }
+        if(pass!==conf)   { $('rConf').classList.add('err'); $('merr').style.display='flex'; ok=false; }
+        if(!terms){ toast('Debes aceptar los términos y condiciones.',false); ok=false; }
+        if(!ok){ toast('Completa todos los campos correctamente.',false); return; }
+
+        if(findUser(email)){ $('rEmail').classList.add('err'); toast('Ya existe una cuenta con ese correo.',false); return; }
+
+        btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Creando cuenta...';
+
+        setTimeout(()=>{
+            const newUser={ nombre, apellido, email, password:btoa(pass), creado:new Date().toISOString() };
+            addUser(newUser);
+            setSession(newUser);
+
+            // Mostrar modal de éxito
+            btn.disabled=false; btn.innerHTML=orig;
+            $('sucName').textContent = nombre;
+            $('sucOverlay').classList.add('show');
+
+            // Countdown
+            let secs = 5;
+            const countEl = $('sucCount');
+            const interval = setInterval(()=>{
+                secs--;
+                countEl.textContent = 'Redirigiendo en ' + secs + ' segundo' + (secs!==1?'s':'') + '...';
+                if(secs<=0){ clearInterval(interval); window.location.href='index.html'; }
+            }, 1000);
+
+            // Botón manual
+            $('sucBtn').addEventListener('click',()=>{ clearInterval(interval); window.location.href='index.html'; });
+
+        },1800);
+    });
+
+    ['rNom','rApe','rEmail','rPass','rConf'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('err')));
+
+})();
+</script>
+</body>
+</html>

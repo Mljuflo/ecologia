@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerabilidad Climática - KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===========================================
+           ESTILOS GENERALES (COHERENTES CON CLIMA.HTML)
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #4285f4;
+            --light-blue: #8ab4f8;
+            --sky-blue: #d2e3fc;
+            --ocean-blue: #1e3a8a;
+            --storm-blue: #0f172a;
+            --dark-gray: #1e293b;
+            --medium-gray: #475569;
+            --light-gray: #f1f5f9;
+            --warning-yellow: #fbbf24;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--dark-gray);
+        }
+
+        /* HEADER (copia exacta del header de clima.html) */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 30%, #1a73e8 70%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            height: 65px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(138, 180, 248, 0.6));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .top-nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            margin: 0 20px;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 10px 0;
+            position: relative;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--warning-yellow);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warning-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-item-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(138, 180, 248, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-item-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--warning-yellow);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-community, .btn-share, .btn-highlight {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-community {
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.8), rgba(66, 133, 244, 0.6));
+            color: var(--white);
+            border: 1px solid rgba(138, 180, 248, 0.4);
+        }
+
+        .btn-community:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(26, 115, 232, 0.9), rgba(66, 133, 244, 0.7));
+            box-shadow: 0 10px 25px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn-share {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-blue);
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-share:hover {
+            background: rgba(138, 180, 248, 0.2);
+            color: var(--white);
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        .btn-highlight {
+            background: linear-gradient(135deg, var(--warning-yellow), #fcd34d);
+            color: var(--dark-gray);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-highlight:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #fcd34d, var(--warning-yellow));
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        /* MAIN CONTENT */
+        .main-wrapper {
+            display: flex;
+            padding-top: 100px;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* MENÚ LATERAL (mismo estilo que clima.html) */
+        .side-guide-menu {
+            width: 280px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border-right: 1px solid #e2e8f0;
+            padding: 30px 15px;
+            position: fixed;
+            left: 0;
+            top: 100px;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 900;
+        }
+
+        .menu-header {
+            padding: 0 15px 20px 15px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .menu-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--ocean-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-header p {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .menu-item:hover {
+            transform: translateX(8px) translateY(-2px);
+            border-color: #4299e1;
+            background: linear-gradient(135deg, #ffffff, #f0f9ff);
+        }
+
+        .menu-item.active {
+            border-left: 5px solid #4299e1;
+            background: linear-gradient(135deg, #ffffff, #ebf5ff);
+            border-color: #4299e1;
+        }
+
+        .menu-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #d9e8f5, #c9e2fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #2c5282;
+            flex-shrink: 0;
+        }
+
+        .menu-item-content {
+            flex: 1;
+        }
+
+        .menu-item-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+        }
+
+        .menu-item-desc {
+            font-size: 0.75rem;
+            color: #718096;
+            line-height: 1.3;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .vulnerabilidad-content {
+            flex: 1;
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            padding: 10px 20px; /* Pegado al menú lateral y maximizando espacio */
+        }
+
+        .container-content {
+            max-width: 100%; /* Ocupar todo el ancho disponible */
+            margin: 0 auto;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .page-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .page-title .highlight {
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--warning-yellow);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .lead-text {
+            font-size: 1.3rem;
+            color: var(--medium-gray);
+            margin-bottom: 40px;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* TARJETAS DE INFORMACIÓN */
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card h2 i {
+            color: var(--primary-blue);
+        }
+
+        .info-card p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .info-card strong {
+            color: var(--primary-blue);
+        }
+
+        /* GRID DE FACTORES DE VULNERABILIDAD */
+        .vulnerabilidad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .vuln-item {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 30px 25px;
+            border: 1px solid #edf2f7;
+            transition: all 0.2s ease;
+        }
+
+        .vuln-item:hover {
+            background: #ffffff;
+            border-color: #cbd5e0;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .vuln-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 15px;
+        }
+
+        .vuln-item h3 i {
+            color: var(--primary-blue);
+        }
+
+        .vuln-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .vuln-item li {
+            margin-bottom: 15px;
+            color: var(--medium-gray);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .vuln-item li i {
+            color: var(--warning-yellow);
+            margin-top: 4px;
+            min-width: 18px;
+        }
+
+        /* CONTENEDOR DEL MAPA */
+        .map-container {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 20, 40, 0.1);
+            margin: 50px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .map-header h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-header h3 i {
+            color: #e53e3e;
+        }
+
+        .map-badge {
+            background: #e6f0fa;
+            padding: 8px 18px;
+            border-radius: 50px;
+            color: var(--ocean-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #c9e2fa;
+        }
+
+        .map-badge i {
+            margin-right: 5px;
+            color: #e53e3e;
+        }
+
+        /* IFRAME DEL MAPA - OCUPA TODO EL ANCHO */
+        .windy-iframe {
+            width: 100%;
+            height: 700px; /* Mapa más alto y grande */
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .map-footer {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #718096;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .map-footer i {
+            color: #94a3b8;
+        }
+
+        .map-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .map-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER (mismo estilo) */
+        .footer {
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            color: var(--white);
+            margin-top: 100px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .footer-quote i {
+            color: var(--warning-yellow);
+            margin: 0 15px;
+        }
+
+        .footer-copy {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .earth-message {
+            color: var(--light-blue);
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .earth-message i {
+            color: var(--warning-yellow);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .side-guide-menu {
+                width: 240px;
+            }
+            .vulnerabilidad-content {
+                margin-left: 240px;
+                width: calc(100% - 240px);
+            }
+            .vulnerabilidad-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+            .side-guide-menu {
+                position: relative;
+                width: 100%;
+                height: auto;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 20px;
+                overflow-x: auto;
+            }
+            .menu-items {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            .menu-item {
+                min-width: 200px;
+            }
+            .vulnerabilidad-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 30px 20px;
+            }
+            .vulnerabilidad-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-title {
+                font-size: 2.2rem;
+            }
+            .windy-iframe {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .windy-iframe {
+                height: 350px;
+            }
+            .map-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="IMG/KUNAP-LOGO.png" alt="KUNAP logo" class="header-logo">
+        </div>
+
+        <nav class="top-nav">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="Clima.html" class="nav-link">Cambio Climático</a></li>
+                
+                <li class="nav-item-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Estrategias<i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="adaptacion.html"><i class="fas fa-arrows-alt-h"></i> Adaptación</a></li>
+                        <li><a href="resiliencia.html"><i class="fas fa-shield-alt"></i> Resiliencia</a></li>
+                        <li><a href="mitigacion.html"><i class="fas fa-leaf"></i> Mitigación</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="vulnerabilidad.html" class="nav-link active">Vulnerabilidad</a></li>
+                <li><a href="Noticias.html" class="nav-link">Noticias</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn-community" onclick="window.location.href='foro.html'">
+                <i class="fas fa-users"></i>
+                <span>Comunidad</span>
+            </button>
+            <button class="btn-share">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button class="btn-highlight" onclick="window.location.href='registro.html'">
+                <i class="fas fa-user-plus"></i>
+                <span>Registrarse</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <!-- MENÚ LATERAL GUÍA -->
+        <aside class="side-guide-menu">
+            <div class="menu-header">
+                <h3><i class="fas fa-map-signs"></i> En esta página</h3>
+                <p>Navegación rápida</p>
+            </div>
+            
+            <div class="menu-items">
+                <a href="#que-es" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">¿Qué es?</div>
+                        <div class="menu-item-desc">Definición de vulnerabilidad</div>
+                    </div>
+                </a>
+                
+                <a href="#factores" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Factores clave</div>
+                        <div class="menu-item-desc">Exposición, sensibilidad, capacidad</div>
+                    </div>
+                </a>
+                
+                <a href="#panama" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Vulnerabilidad en Panamá</div>
+                        <div class="menu-item-desc">Contexto nacional</div>
+                    </div>
+                </a>
+                
+                <a href="#mapa-clima" class="menu-item">
+                    <div class="menu-item-image">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">Mapa en vivo</div>
+                        <div class="menu-item-desc">Clima en tiempo real</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="vulnerabilidad-content">
+            <div class="container-content">
+                
+                <!-- ===========================================
+                     SECCIÓN 1: TÍTULO Y DEFINICIÓN
+                     =========================================== -->
+                <div id="que-es" class="section-anchor" style="scroll-margin-top: 120px;"></div>
+                <h1 class="page-title">
+                    Vulnerabilidad <span class="highlight">Climática</span>
+                </h1>
+                
+                <p class="lead-text">
+                    La vulnerabilidad climática es el grado de susceptibilidad de un sistema (ya sea natural, humano o económico) para enfrentar los efectos adversos del cambio climático. No solo depende de la intensidad del fenómeno, sino también de la capacidad de adaptación y resiliencia de las comunidades y ecosistemas.
+                </p>
+
+                <!-- ===========================================
+                     SECCIÓN 2: FACTORES DE VULNERABILIDAD
+                     =========================================== -->
+                <div id="factores" class="section-anchor" style="scroll-margin-top: 120px;"></div>
+                <div class="info-card">
+                    <h2><i class="fas fa-balance-scale"></i> Factores que determinan la vulnerabilidad</h2>
+                    <p>
+                        Según el Panel Intergubernamental sobre Cambio Climático (IPCC), la vulnerabilidad se compone de tres elementos principales:
+                    </p>
+                    
+                    <div class="vulnerabilidad-grid">
+                        <div class="vuln-item">
+                            <h3><i class="fas fa-bullseye"></i> Exposición</h3>
+                            <ul>
+                                <li><i class="fas fa-water"></i> Zonas costeras y ribereñas</li>
+                                <li><i class="fas fa-mountain"></i> Cuencas hidrográficas</li>
+                                <li><i class="fas fa-tree"></i> Áreas de alta biodiversidad</li>
+                                <li><i class="fas fa-city"></i> Asentamientos urbanos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="vuln-item">
+                            <h3><i class="fas fa-heartbeat"></i> Sensibilidad</h3>
+                            <ul>
+                                <li><i class="fas fa-tint"></i> Dependencia de recursos hídricos</li>
+                                <li><i class="fas fa-seedling"></i> Agricultura de subsistencia</li>
+                                <li><i class="fas fa-fish"></i> Pesca artesanal</li>
+                                <li><i class="fas fa-hospital"></i> Salud pública</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="vuln-item">
+                            <h3><i class="fas fa-shield-alt"></i> Capacidad adaptativa</h3>
+                            <ul>
+                                <li><i class="fas fa-chart-line"></i> Nivel de ingresos</li>
+                                <li><i class="fas fa-graduation-cap"></i> Educación y conciencia</li>
+                                <li><i class="fas fa-building"></i> Infraestructura</li>
+                                <li><i class="fas fa-hand-holding-heart"></i> Redes de apoyo social</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===========================================
+                     SECCIÓN 3: VULNERABILIDAD EN PANAMÁ
+                     =========================================== -->
+                <div id="panama" class="section-anchor" style="scroll-margin-top: 120px;"></div>
+                <div class="info-card">
+                    <h2><i class="fas fa-map-marker-alt"></i> Vulnerabilidad en Panamá</h2>
+                    <p>
+                        Panamá, a pesar de ser un país carbono negativo, presenta <strong>altos niveles de vulnerabilidad</strong> debido a su condición de istmo estrecho, su dependencia del Canal y la alta concentración de población en zonas costeras. Los principales factores de vulnerabilidad identificados por MiAmbiente incluyen:
+                    </p>
+                    
+                    <div style="margin-top: 30px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                            <div style="background: #f8fafc; border-radius: 20px; padding: 25px;">
+                                <h3 style="display: flex; align-items: center; gap: 10px; color: var(--ocean-blue); margin-bottom: 15px;"><i class="fas fa-water" style="color: #e53e3e;"></i> Zonas costeras e insulares</h3>
+                                <p style="color: var(--medium-gray);">Comarcas como Guna Yala enfrentan desplazamiento por aumento del nivel del mar. Bocas del Toro y Colón también presentan alta vulnerabilidad a tormentas e inundaciones.</p>
+                            </div>
+                            
+                            <div style="background: #f8fafc; border-radius: 20px; padding: 25px;">
+                                <h3 style="display: flex; align-items: center; gap: 10px; color: var(--ocean-blue); margin-bottom: 15px;"><i class="fas fa-tractor" style="color: #e53e3e;"></i> Sector agropecuario</h3>
+                                <p style="color: var(--medium-gray);">El "Arco Seco" (provincias de Los Santos, Herrera, Coclé) es altamente vulnerable a sequías prolongadas, afectando la producción de alimentos y el sustento de miles de familias.</p>
+                            </div>
+                            
+                            <div style="background: #f8fafc; border-radius: 20px; padding: 25px;">
+                                <h3 style="display: flex; align-items: center; gap: 10px; color: var(--ocean-blue); margin-bottom: 15px;"><i class="fas fa-ship" style="color: #e53e3e;"></i> Canal de Panamá</h3>
+                                <p style="color: var(--medium-gray);">La operación del Canal depende del agua dulce de los lagos Gatún y Alajuela. Las sequías extremas afectan el calado de los buques y la capacidad de tránsito.</p>
+                            </div>
+                            
+                            <div style="background: #f8fafc; border-radius: 20px; padding: 25px;">
+                                <h3 style="display: flex; align-items: center; gap: 10px; color: var(--ocean-blue); margin-bottom: 15px;"><i class="fas fa-tree" style="color: #e53e3e;"></i> Biodiversidad</h3>
+                                <p style="color: var(--medium-gray);">Los bosques tropicales y arrecifes de coral son sensibles al estrés hídrico y al aumento de temperatura, amenazando especies endémicas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+  <!-- ===========================================
+     SECCIÓN 4: MAPA DE RIESGOS CLIMÁTICOS (GATECH)
+     =========================================== -->
+<div id="mapa-clima" class="section-anchor" style="scroll-margin-top: 120px;"></div>
+
+<h1 class="page-title">
+    Mapa de <span class="highlight">Riesgos Ambientales</span>
+</h1>
+
+<div class="map-container">
+    <div class="map-header">
+        <h3><i class="fas fa-map-marked-alt"></i> Riesgos climáticos en Panamá</h3>
+        <span class="map-badge"><i class="fas fa-satellite-dish"></i> Datos de GATECH</span>
+    </div>
+
+    <!-- NOTA EXPLICATIVA SOBRE EL MAPA DE RIESGOS -->
+    <div style="background: #f1f5f9; border-left: 5px solid #e53e3e; padding: 25px; border-radius: 20px; margin: 20px 0 30px 0;">
+        <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+            <i class="fas fa-info-circle" style="font-size: 2rem; color: #e53e3e;"></i>
+            <div>
+                <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--dark-gray);">Explora los riesgos ambientales</h4>
+                <p style="color: var(--medium-gray); line-height: 1.7;">
+                    Este mapa interactivo, desarrollado por GATECH, muestra las áreas con mayor riesgo climático en Panamá. Puedes:
+                </p>
+                <ul style="margin-top: 10px; padding-left: 20px; color: var(--medium-gray);">
+                    <li><i class="fas fa-hand-pointer" style="color: #e53e3e; margin-right: 8px;"></i> Navegar y hacer zoom sobre el mapa</li>
+                    <li><i class="fas fa-layer-group" style="color: #e53e3e; margin-right: 8px;"></i> Consultar las diferentes categorías de riesgo (inundaciones, sequías, deslizamientos)</li>
+                    <li><i class="fas fa-mouse-pointer" style="color: #e53e3e; margin-right: 8px;"></i> Hacer clic en las áreas para obtener información detallada</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAPA INTERACTIVO DE RIESGOS CLIMÁTICOS (GATECH) -->
+    <div style="width: 100%; height: 600px; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); background: #f0f4f8; display: flex; align-items: center; justify-content: center;">
+        <iframe 
+            src="https://mapa-interactivo.gatech.pa/environmental-risks"
+            frameborder="0"
+            style="width: 100%; height: 100%; border: none;"
+            allowfullscreen
+            loading="lazy"
+            title="Mapa de Riesgos Ambientales de Panamá - GATECH">
+        </iframe>
+    </div>
+    
+    <div class="map-footer">
+        <div>
+            <i class="fas fa-university"></i> Mapa proporcionado por: <strong>GATECH</strong> (Grupo de Análisis de Tecnología)
+        </div>
+        <div>
+            <i class="fas fa-external-link-alt"></i> Fuente: <a href="https://mapa-interactivo.gatech.pa/environmental-risks" target="_blank">mapa-interactivo.gatech.pa</a>
+        </div>
+    </div>
+</div>
+    
+    <div class="map-footer">
+        <div>
+            <i class="fas fa-external-link-alt"></i> Fuente: <a href="https://www.windy.com/" target="_blank">Windy.com</a>
+        </div>
+    </div>
+</div>
+
+                <!-- LLAMADO FINAL -->
+                <div class="clima-quote" style="margin-top: 60px; background: #ffffff; border-left: 6px solid #e53e3e; padding: 30px; border-radius: 20px;">
+                    <i class="fas fa-quote-left" style="color: #e53e3e; margin-right: 10px;"></i>
+                    Conocer nuestra vulnerabilidad es el primer paso para construir resiliencia. La información en tiempo real nos permite anticipar y actuar.
+                    <div style="margin-top: 15px; font-size: 0.9rem; color: #718096;">
+                        — KUNAP: Conocimiento para la acción
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-message">
+                <p class="footer-quote">
+                    <i class="fas fa-quote-left"></i>
+                    KUNAP es un espacio donde la información, la comunidad y la conciencia se conectan para cuidar la vida.
+                    <i class="fas fa-quote-right"></i>
+                </p>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+                <p class="earth-message">
+                    <i class="fas fa-heart"></i> Cuidemos nuestro hogar
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script para marcar el ítem activo del menú según el scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section-anchor');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            function updateActiveMenu() {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.clientHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                menuItems.forEach(item => {
+                    item.classList.remove('active');
+                    const href = item.getAttribute('href');
+                    if (href && href.includes(currentSection)) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', updateActiveMenu);
+            updateActiveMenu();
+        });
+    </script>
+</body>
+</html>

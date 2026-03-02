@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/index-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Quitar subrayado de los botones que son enlaces */
+        .action-btn {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div class="loading-container" id="loadingScreen">
+        <!-- Elementos de naturaleza -->
+        <div class="nature-elements">
+            <div class="mountain mountain-1"></div>
+            <div class="mountain mountain-2"></div>
+            <div class="mountain mountain-3"></div>
+            <div class="mountain mountain-4"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+        </div>
+        
+        <!-- Contenedor del sol animado -->
+        <div class="sun-container-loading">
+            <!-- Anillos del sol -->
+            <div class="sun-ring sun-ring-1"></div>
+            <div class="sun-ring sun-ring-2"></div>
+            <div class="sun-ring sun-ring-3"></div>
+            
+            <!-- Rayos del sol -->
+            <div class="sun-rays-loading">
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+            </div>
+            
+            <!-- Sol central -->
+            <div class="sun-loading"></div>
+            
+            <!-- Partículas solares -->
+            <div class="solar-particles" id="solarParticles"></div>
+        </div>
+        
+    
+        <!-- Texto -->
+        <div class="loading-text">
+            <span class="loading-dots">Cargando</span>
+        </div>
+        
+        <!-- Barra de progreso -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+        
+        <!-- Mensaje -->
+        <div class="inspiration-message">
+            "El sol ilumina nuestro camino hacia un Panamá más verde y conectado con la naturaleza"
+        </div>
+    </div>
+
+    <div class="planet-background">
+        <div class="pulse-animation"></div>
+        <div class="floating-leaves">
+            <div class="leaf leaf1"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf2"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf3"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf4"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf5"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf6"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf7"><i class="fas fa-leaf"></i></div>
+            <div class="leaf leaf8"><i class="fas fa-leaf"></i></div>
+        </div>
+        <div class="sun-animation">
+            <div class="sun"></div>
+            <div class="sun-rays"></div>
+        </div>
+        <div class="water-flow"></div>
+    </div>
+
+    <div class="container with-fixed-header">
+        <!-- Encabezado actualizado con logo KUNA -->
+        <header class="header">
+
+            <div class="header-left">
+                <!-- Coloca aquí tu PNG: reemplaza src por la ruta real -->
+                <a href="index.html">
+                    <img src="IMG/KUNAP-LOGO.png" alt="KUNAP logo" class="header-logo">
+                </a>
+            </div>
+
+            <!-- Nuevo Menú Horizontal -->
+            <nav class="top-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Inicio</a></li>
+                    <li><a href="Clima.html" class="nav-link">Cambio Climático</a></li>
+                    
+                    <li class="nav-item-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">
+                            Estrategias<i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="adaptacion.html"><i class="fas fa-arrows-alt-h"></i> Adaptación</a></li>
+                            <li><a href="resiliencia.html"><i class="fas fa-shield-alt"></i> Resiliencia</a></li>
+                            <li><a href="mitigacion.html"><i class="fas fa-leaf"></i> Mitigación</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="vulnerabilidad.html" class="nav-link">Vulnerabilidad</a></li>
+                    <li><a href="Noticias.html" class="nav-link">Noticias</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-community" id="communityBtn" onclick="window.location.href='foro.html'">
+                    <i class="fas fa-users"></i>
+                    <span>Comunidad</span>
+                </button>
+                <button class="btn-share" id="shareBtn">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                 <button class="btn-highlight" id="highlightBtn" onclick="window.location.href='registro.html'">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Registrarse</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section actualizada como en la imagen -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-message-container">
+                    <div class="hero-message">
+                        <h2 class="main-quote">
+                            <span class="quote-line">Todo está conectado.</span>
+                            <span class="quote-line">Lo que pasa en el planeta y en Panamá, también pasa en <span class="highlight">nosotros</span>.</span>
+                        </h2>
+                        
+                        <p class="sub-quote">
+                            <i class="fas fa-map-pin quote-icon"></i>
+                            Informarse es el primer paso para cuidar la vida.
+                        </p>
+                        
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <span class="stat-number">1,250+</span>
+                                <span class="stat-label">Miembros activos</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">340+</span>
+                                <span class="stat-label">Proyectos comunitarios</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">85+</span>
+                                <span class="stat-label">Comunidades locales</span>
+                            </div>
+                        </div>
+                        
+                        <div class="cta-container">
+                            <button class="btn-join" id="exploreBtn" onclick="window.location.href='Clima.html'">
+                                <i class="fas fa-link btn-icon"></i>
+                                <span>MAS INFORMACIÓN</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="menu-cards consequences-section">
+            <h2 class="section-title">Consecuencias del Cambio Climático</h2>
+            <p class="section-subtitle">Comprende la magnitud del desafío que enfrentamos</p>
+            
+            <div class="cards-container">
+                <!-- Tarjeta 1: Impacto Ambiental -->
+                <div class="menu-card" data-card="impacto-ambiental">
+                    <div class="card-header">
+                        <div class="card-icon environmental">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Impacto Ambiental</h3>
+                            <p class="card-subtitle">La naturaleza panameña en riesgo</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <p class="card-desc">
+                            Pérdida de manglares y arrecifes, aumento del nivel del mar en zonas costeras, sequías más prolongadas en el Arco Seco e inundaciones más frecuentes que afectan ríos, bosques y biodiversidad del país.
+                        </p>
+                        
+                        <div class="card-hover">
+                            <p class="hover-text">
+                                Descubre cómo los ecosistemas están cambiando drásticamente.
+                            </p>
+                            <a class="card-btn" href="Clima.html">
+                                <span>Ver detalles</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjeta 2: Impacto Social -->
+                <div class="menu-card" data-card="impacto-social">
+                    <div class="card-header">
+                        <div class="card-icon social">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Impacto Social</h3>
+                            <p class="card-subtitle">Comunidades panameñas vulnerables</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <p class="card-desc">
+                            Afectaciones en comunidades costeras y rurales, escasez de agua en temporadas secas, riesgos para la salud por olas de calor y enfermedades transmitidas por vectores como el dengue.
+                        </p>
+                        
+                        <div class="card-hover">
+                            <p class="hover-text">
+                                Entiende cómo afecta a las poblaciones humanas.
+                            </p>
+                            <a href="vulnerabilidad.html" class="card-btn">
+                                <span>Ver detalles</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjeta 3: Impacto Económico -->
+                <div class="menu-card" data-card="impacto-economico">
+                    <div class="card-header">
+                        <div class="card-icon economy">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title">Impacto Económico</h3>
+                            <p class="card-subtitle">Desafíos para la economía nacional</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <p class="card-desc">
+                            Daños a la infraestructura, pérdidas en la agricultura y costos crecientes de adaptación.
+                        </p>
+                        
+                        <div class="card-hover">
+                            <p class="hover-text">
+                                Analiza las consecuencias financieras mundiales.
+                            </p>
+                            <a href="Clima.html#impacto-economico" class="card-btn">
+                                <span>Ver detalles</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contribute-section">
+            <div class="contribute-content">
+                <div class="contribute-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="contribute-text">
+                    <h3 class="contribute-title">¿Cómo puedo aportar?</h3>
+                    <p class="contribute-desc">No se trata de hacerlo perfecto, sino de hacerlo consciente.</p>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn" id="actionContribute">
+                            <i class="fas fa-seedling"></i>
+                            <span>Quiero aportar</span>
+                        </button>
+                        <a href="vulnerabilidad.html" class="action-btn secondary" id="actionLearned">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Aprender algo nuevo</span>
+                        </a>
+                        
+                        <a href="foro.html" class="action-btn tertiary" id="actionShare">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Compartir idea</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-message">
+                    <p class="footer-quote">
+                        <i class="fas fa-quote-left"></i>
+                        KUNAP es un espacio donde la información, la comunidad y la conciencia se conectan para cuidar la vida.
+                        <i class="fas fa-quote-right"></i>
+                    </p>
+                </div>
+                <div class="footer-copy">
+                    <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+                    <p class="earth-message">
+                        <i class="fas fa-heart"></i> Cuidemos nuestro hogar
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Screen Script -->
+    <script>
+        // Generar partículas solares dinámicamente
+        const solarParticles = document.getElementById('solarParticles');
+        const particleCount = 20;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'solar-particle';
+            
+            // Posición aleatoria
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 120 + Math.random() * 80;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            // Asignar posición inicial
+            particle.style.left = '50%';
+            particle.style.top = '50%';
+            particle.style.setProperty('--tx', `${tx}px`);
+            particle.style.setProperty('--ty', `${ty}px`);
+            
+            // Retardo aleatorio en la animación
+            particle.style.animationDelay = `${Math.random() * 2}s`;
+            
+            // Tamaño aleatorio
+            const size = 3 + Math.random() * 5;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            solarParticles.appendChild(particle);
+        }
+        
+        // Ocultar pantalla de carga cuando la página esté completamente cargada
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                
+                // Agregar clase hidden para ocultar con animación
+                loadingScreen.classList.add('hidden');
+                
+            }, 500);
+        });
+
+        // También ocultar si tarda demasiado (máximo 8 segundos)
+        setTimeout(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (!loadingScreen.classList.contains('hidden')) {
+                loadingScreen.classList.add('hidden');
+            }
+        }, 8000);
+    </script>
+
+    <script src="JS/MENU.js"></script>
+</body>
+</html>

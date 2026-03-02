@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CO₂ – Mediciones Directas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        body {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .grafica-container {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: #111827;
+        }
+
+        .fuente {
+            font-size: 0.8rem;
+            color: #4b5563;
+            margin-bottom: 14px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 320px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="grafica-container">
+    <h2>Mediciones directas: 1958 a la actualidad</h2>
+    <div class="fuente">
+        Fuente: NOAA – Observatorio Mauna Loa
+    </div>
+
+    <canvas id="graficaCO2"></canvas>
+</div>
+
+<script>
+    // Datos representativos (tendencia real)
+    const datos = [
+        { año: 1958, co2: 315.7 },
+        { año: 1965, co2: 320.0 },
+        { año: 1975, co2: 331.1 },
+        { año: 1985, co2: 345.9 },
+        { año: 1995, co2: 360.8 },
+        { año: 2005, co2: 379.8 },
+        { año: 2015, co2: 400.8 },
+        { año: 2020, co2: 414.2 },
+        { año: 2026, co2: 428.6 }
+    ];
+
+    const ctx = document.getElementById('graficaCO2');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: datos.map(d => d.año),
+            datasets: [{
+                data: datos.map(d => d.co2),
+                borderColor: '#000000',
+                borderWidth: 2,
+                tension: 0,
+                pointRadius: 0,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            // 🔴 CLAVE: completamente estática
+            animation: false,
+            events: [],
+
+            plugins: {
+                legend: { display: false },
+                tooltip: { enabled: false }
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Año'
+                    },
+                    ticks: {
+                        maxTicksLimit: 7
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'CO₂ (partes por millón)'
+                    },
+                    ticks: {
+                        callback: value => value + ' ppm'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

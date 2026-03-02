@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortalecimiento de capacidades para adaptación climática en Kusapín - KUNAP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        :root {
+            --primary-blue: #1a73e8; --secondary-blue: #4285f4; --light-blue: #8ab4f8;
+            --ocean-blue: #1e3a8a; --storm-blue: #0f172a; --dark-gray: #1e293b;
+            --medium-gray: #475569; --light-gray: #f1f5f9; --warning-yellow: #fbbf24;
+            --white: #ffffff; --border: #e2e8f0; --bg: #f8fafc;
+        }
+        body { background-color: var(--bg); color: var(--dark-gray); }
+        .header {
+            position: fixed; top: 0; width: 100%; height: 100px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 30%, #1a73e8 70%);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,.18);
+        }
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        .header-logo { height: 65px; filter: drop-shadow(0 0 10px rgba(138,180,248,.6)); }
+        .page-wrapper { padding-top: 100px; min-height: 100vh; }
+        .article-container {
+            max-width: 900px; margin: 40px auto; background: white;
+            border-radius: 24px; box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            overflow: hidden; border: 1px solid var(--border);
+        }
+        .article-image {
+            width: 100%; height: 400px; overflow: hidden; position: relative;
+            background: linear-gradient(135deg, #3b0764, #7c3aed);
+        }
+        .article-image img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .article-content { padding: 40px; }
+        .article-category {
+            font-size: .7rem; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--primary-blue); margin-bottom: 10px;
+        }
+        .article-title {
+            font-size: 2.2rem; font-weight: 800; color: var(--dark-gray);
+            margin-bottom: 20px; line-height: 1.2;
+        }
+        .article-meta {
+            display: flex; gap: 20px; font-size: .8rem; color: #94a3b8;
+            padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 25px;
+        }
+        .article-meta i { color: var(--warning-yellow); margin-right: 5px; }
+        .article-body p {
+            font-size: 1rem; line-height: 1.8; color: var(--medium-gray);
+            margin-bottom: 20px; font-family: 'Poppins', sans-serif;
+        }
+        .article-body h3 {
+            font-size: 1.3rem; font-weight: 700; color: var(--dark-gray);
+            margin: 30px 0 15px;
+        }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 30px; background: var(--primary-blue); color: white;
+            text-decoration: none; border-radius: 50px; font-weight: 600;
+            margin: 20px 40px 40px; transition: all .3s;
+        }
+        .back-btn:hover { background: var(--ocean-blue); transform: translateX(-5px); }
+        .footer {
+            background: linear-gradient(180deg, rgba(30,41,59,0.8), rgba(15,23,42,0.9));
+            color: white; padding: 40px 20px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="header">
+        <div class="header-left">
+            <img src="../IMG/KUNAP-LOGO.png" alt="KUNAP" class="header-logo">
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="article-image">
+            <img src="https://www.catie.ac.cr/wp-content/uploads/2026/01/kusapin1.jpg" alt="Comunidad Kusapín">
+        </div>
+        <div class="article-content">
+            <div class="article-category">Comunidad · CATIE · MiAmbiente</div>
+            <h1 class="article-title">Fortalecimiento de capacidades para adaptación climática en Kusapín, Ngäbe Buglé</h1>
+            <div class="article-meta">
+                <span><i class="fas fa-calendar-alt"></i> 15 Enero 2026</span>
+                <span><i class="fas fa-clock"></i> 4 min lectura</span>
+                <span><i class="fas fa-map-marker-alt"></i> Kusapín, Comarca Ngäbe Buglé</span>
+            </div>
+            <div class="article-body">
+                <p>En el marco del proyecto "Kusapín se adapta", el Centro Agronómico Tropical de Investigación y Enseñanza (CATIE) realizó un programa de capacitación para fortalecer las capacidades de adaptación al cambio climático con enfoque intercultural en la comarca Ngäbe Buglé.</p>
+                
+                <p>La actividad contó con la participación de 23 representantes de diversas instituciones, incluyendo el Ministerio de Ambiente (MiAMBIENTE), el Ministerio de Desarrollo Agropecuario (MIDA), el Ministerio de Salud (MINSA), el Ministerio de Educación (MEDUCA) y el Sistema Nacional de Protección Civil (SINAPROC), así como líderes y lideresas de comunidades indígenas locales.</p>
+
+                <h3>Enfoque intercultural</h3>
+                <p>Las capacitaciones incorporaron enfoques de interculturalidad e interseccionalidad para diseñar soluciones basadas en naturaleza que sean culturalmente apropiadas para las comunidades indígenas. Se abordaron temas como la gestión del agua, la seguridad alimentaria, la conservación de la biodiversidad y la reducción de riesgos de desastres.</p>
+
+                <p>"Es fundamental que las estrategias de adaptación al cambio climático respeten y valoren los conocimientos tradicionales de los pueblos indígenas. Este proyecto busca precisamente eso: integrar saberes ancestrales con herramientas científicas modernas", explicó una facilitadora del CATIE.</p>
+
+                <h3>Soluciones basadas en naturaleza</h3>
+                <p>Durante los talleres, los participantes identificaron diversas soluciones basadas en naturaleza que pueden implementarse en el territorio, tales como:</p>
+                <ul style="margin-left: 20px; margin-bottom: 20px; color: var(--medium-gray);">
+                    <li>Restauración de manglares y bosques ribereños</li>
+                    <li>Sistemas agroforestales tradicionales</li>
+                    <li>Manejo sostenible de cuencas hidrográficas</li>
+                    <li>Protección de fuentes de agua</li>
+                    <li>Cultivos resilientes al clima</li>
+                </ul>
+
+                <p>El proyecto "Kusapín se adapta" continuará durante el año con acciones de implementación y monitoreo participativo, asegurando que las comunidades sean protagonistas en la construcción de su resiliencia climática.</p>
+            </div>
+        </div>
+        <a href="../Noticias.html" class="back-btn"><i class="fas fa-arrow-left"></i> Volver a Noticias</a>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 KUNAP - Conocimiento para la Unión con la Naturaleza y la Acción por Panamá</p>
+    </footer>
+</div>
+</body>
+</html>
